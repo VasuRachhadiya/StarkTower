@@ -52,7 +52,7 @@ export type CameraMode = 'orbit' | 'cutaway' | 'walk' | 'interior';
 
 export type TimeOfDay = 'day' | 'sunset' | 'night';
 
-export type SignageMode = 'STARK' | 'AVENGERS';
+export type SignageMode = 'VELTA' | 'HORIZON';
 
 export type DoorStyle = 'glass' | 'blast' | 'sliding_glass' | 'stairwell' | 'freight' | 'wood';
 
@@ -107,7 +107,7 @@ export interface NpcSpec {
   skinColor: string;
   hairColor: string;
   isHero?: boolean;
-  heroTag?: 'tony' | 'pepper' | 'steve' | 'natasha' | 'thor' | 'clint' | 'bruce';
+  heroTag?: 'marcus' | 'elena' | 'cole' | 'sora' | 'magnus' | 'owen' | 'ravi';
 }
 
 export interface FloorDef {
@@ -117,7 +117,7 @@ export interface FloorDef {
   department: string;
   zone: ZoneId;
   archetype: FloorArchetype;
-  securityLevel: 0 | 1 | 2 | 3; // 0 Public, 1 Staff, 2 Restricted R&D, 3 Avengers/Alpha
+  securityLevel: 0 | 1 | 2 | 3; // 0 Public, 1 Staff, 2 Restricted R&D, 3 Executive/Core
   allowedLifts: LiftBankId[];
   accentColor: string;
   floorColor: string;

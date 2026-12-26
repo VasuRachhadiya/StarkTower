@@ -17,8 +17,8 @@ interface ExteriorShellProps {
   timeOfDay: TimeOfDay;
 }
 
-/** Crisp 3D geometric STARK architectural letters (offline-safe, extruded depth, emissive bloom). */
-const StarkLetters3D: React.FC<{ color: string; emissiveIntensity: number }> = ({ color, emissiveIntensity }) => {
+/** Crisp 3D geometric VELTA architectural letters (original IP, offline-safe, emissive bloom). */
+const VeltaLetters3D: React.FC<{ color: string; emissiveIntensity: number }> = ({ color, emissiveIntensity }) => {
   const mat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
@@ -51,77 +51,64 @@ const StarkLetters3D: React.FC<{ color: string; emissiveIntensity: number }> = (
         <boxGeometry args={[21.5, 0.7, 0.45]} />
         <meshStandardMaterial color="#111827" metalness={0.85} roughness={0.3} />
       </mesh>
-      {/* S */}
+      {/* V */}
       <group position={[-8.6, 0, 0]}>
-        {bar(0, h / 2 - stroke / 2, w, stroke, 0, 's1')}
-        {bar(0, 0, w, stroke, 0, 's2')}
-        {bar(0, -h / 2 + stroke / 2, w, stroke, 0, 's3')}
-        {bar(-w / 2 + stroke / 2, h / 4, stroke, h / 2, 0, 's4')}
-        {bar(w / 2 - stroke / 2, -h / 4, stroke, h / 2, 0, 's5')}
+        {bar(-0.72, 0.0, stroke, h * 1.04, 0.27, 'v1')}
+        {bar(0.72, 0.0, stroke, h * 1.04, -0.27, 'v2')}
+      </group>
+      {/* E */}
+      <group position={[-4.3, 0, 0]}>
+        {bar(-w / 2 + stroke / 2, 0, stroke, h, 0, 'e1')}
+        {bar(0, h / 2 - stroke / 2, w, stroke, 0, 'e2')}
+        {bar(-0.15, 0, w * 0.88, stroke, 0, 'e3')}
+        {bar(0, -h / 2 + stroke / 2, w, stroke, 0, 'e4')}
+      </group>
+      {/* L */}
+      <group position={[0, 0, 0]}>
+        {bar(-w / 2 + stroke / 2, 0, stroke, h, 0, 'l1')}
+        {bar(0, -h / 2 + stroke / 2, w, stroke, 0, 'l2')}
       </group>
       {/* T */}
-      <group position={[-4.3, 0, 0]}>
+      <group position={[4.3, 0, 0]}>
         {bar(0, h / 2 - stroke / 2, w + 0.3, stroke, 0, 't1')}
         {bar(0, 0, stroke, h, 0, 't2')}
       </group>
       {/* A */}
-      <group position={[0, 0, 0]}>
+      <group position={[8.6, 0, 0]}>
         {bar(-0.78, -0.05, stroke, h * 1.04, -0.27, 'a1')}
         {bar(0.78, -0.05, stroke, h * 1.04, 0.27, 'a2')}
         {bar(0, -0.45, w * 0.72, stroke * 0.9, 0, 'a3')}
-      </group>
-      {/* R */}
-      <group position={[4.3, 0, 0]}>
-        {bar(-w / 2 + stroke / 2, 0, stroke, h, 0, 'r1')}
-        {bar(0, h / 2 - stroke / 2, w, stroke, 0, 'r2')}
-        {bar(0, 0.15, w, stroke, 0, 'r3')}
-        {bar(w / 2 - stroke / 2, h / 4 + 0.1, stroke, h / 2, 0, 'r4')}
-        {bar(0.55, -1.1, stroke, h * 0.58, 0.52, 'r5')}
-      </group>
-      {/* K */}
-      <group position={[8.6, 0, 0]}>
-        {bar(-w / 2 + stroke / 2, 0, stroke, h, 0, 'k1')}
-        {bar(0.35, 1.02, stroke, h * 0.65, -0.68, 'k2')}
-        {bar(0.45, -1.02, stroke, h * 0.68, 0.62, 'k3')}
       </group>
     </group>
   );
 };
 
-/** Iconic Avengers circular "A" emblem mounted cleanly on the upper crown. */
-const AvengersEmblem3D: React.FC<{ color: string; emissiveIntensity: number }> = ({ color, emissiveIntensity }) => {
-  return (
-    <group>
-      <mesh>
-        <torusGeometry args={[4.4, 0.55, 14, 48]} />
-        <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.2} />
-      </mesh>
-      <mesh position={[0, 0, 0.15]}>
-        <torusGeometry args={[3.78, 0.16, 10, 48]} />
-        <meshStandardMaterial color="#e0f7ff" emissive={color} emissiveIntensity={emissiveIntensity} toneMapped={false} />
-      </mesh>
-      {/* Diagonal left leg extending below circle */}
-      <mesh position={[-1.35, -0.35, 0.28]} rotation={[0, 0, -0.34]}>
-        <boxGeometry args={[1.05, 9.6, 0.7]} />
-        <meshStandardMaterial color="#e2e8f0" metalness={0.85} roughness={0.22} emissive={color} emissiveIntensity={emissiveIntensity * 0.45} />
-      </mesh>
-      {/* Vertical right pillar */}
-      <mesh position={[1.45, 0.2, 0.28]}>
-        <boxGeometry args={[1.05, 7.6, 0.7]} />
-        <meshStandardMaterial color="#e2e8f0" metalness={0.85} roughness={0.22} emissive={color} emissiveIntensity={emissiveIntensity * 0.45} />
-      </mesh>
-      {/* Crossbar arrow */}
-      <mesh position={[0.3, -1.0, 0.45]}>
-        <boxGeometry args={[3.8, 0.82, 0.55]} />
-        <meshStandardMaterial color="#e0f7ff" emissive={color} emissiveIntensity={emissiveIntensity} toneMapped={false} />
-      </mesh>
-      <mesh position={[2.25, -1.0, 0.45]} rotation={[0, 0, Math.PI / 4]}>
-        <boxGeometry args={[1.05, 1.05, 0.56]} />
-        <meshStandardMaterial color="#e0f7ff" emissive={color} emissiveIntensity={emissiveIntensity} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-};
+/** Original hexagonal Horizon "H" crest mounted cleanly on the upper crown (zero third-party logo resemblance). */
+const HorizonCrest3D: React.FC<{ color: string; emissiveIntensity: number }> = ({ color, emissiveIntensity }) => (
+  <group>
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[4.8, 4.8, 0.55, 6]} />
+      <meshStandardMaterial color="#0f172a" metalness={0.88} roughness={0.22} />
+    </mesh>
+    <mesh position={[0, 0, 0.32]} rotation={[0, 0, Math.PI / 6]}>
+      <torusGeometry args={[4.45, 0.28, 8, 6]} />
+      <meshStandardMaterial color="#e0f7ff" emissive={color} emissiveIntensity={emissiveIntensity} toneMapped={false} />
+    </mesh>
+    {/* Stylized geometric "H" */}
+    <mesh position={[-1.45, 0, 0.52]}>
+      <boxGeometry args={[0.92, 5.2, 0.55]} />
+      <meshStandardMaterial color="#e2e8f0" metalness={0.85} roughness={0.2} emissive={color} emissiveIntensity={emissiveIntensity * 0.45} />
+    </mesh>
+    <mesh position={[1.45, 0, 0.52]}>
+      <boxGeometry args={[0.92, 5.2, 0.55]} />
+      <meshStandardMaterial color="#e2e8f0" metalness={0.85} roughness={0.2} emissive={color} emissiveIntensity={emissiveIntensity * 0.45} />
+    </mesh>
+    <mesh position={[0, 0, 0.62]}>
+      <boxGeometry args={[3.4, 0.88, 0.45]} />
+      <meshStandardMaterial color="#e0f7ff" emissive={color} emissiveIntensity={emissiveIntensity} toneMapped={false} />
+    </mesh>
+  </group>
+);
 
 const SignageMount: React.FC<{ mode: SignageMode; night: boolean; lockdown: boolean }> = ({ mode, night, lockdown }) => {
   const color = lockdown ? '#ef4444' : '#38bdf8';
@@ -129,10 +116,10 @@ const SignageMount: React.FC<{ mode: SignageMode; night: boolean; lockdown: bool
   // Mount prominently on the upper cantilevered shoulder (+Z facade, above Landing Pad at F80)
   return (
     <group position={[-1.0, getFloorY(84) + 1.8, 12.6]}>
-      {mode === 'STARK' ? (
-        <StarkLetters3D color={color} emissiveIntensity={intensity} />
+      {mode === 'VELTA' ? (
+        <VeltaLetters3D color={color} emissiveIntensity={intensity} />
       ) : (
-        <AvengersEmblem3D color={color} emissiveIntensity={intensity} />
+        <HorizonCrest3D color={color} emissiveIntensity={intensity} />
       )}
     </group>
   );
@@ -385,7 +372,7 @@ export const ExteriorShell: React.FC<ExteriorShellProps> = ({ timeOfDay }) => {
         <meshStandardMaterial color="#ff4444" emissive="#ef4444" emissiveIntensity={2.5} toneMapped={false} />
       </mesh>
 
-      {/* Giant Illuminated STARK or Avengers "A" Crown Signage */}
+      {/* Giant Illuminated VELTA or Horizon "H" Crown Signage */}
       <SignageMount mode={signageMode} night={night} lockdown={lockdown} />
 
       {/* Highlight ring around currently selected active floor */}

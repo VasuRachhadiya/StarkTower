@@ -6,14 +6,14 @@
  */
 
 export const MODEL_MANIFEST = {
-  towerShell: '/models/stark_tower_shell.glb',
-  starkSignage: '/models/stark_signage.glb',
-  avengersEmblem: '/models/avengers_emblem.glb',
-  quinjet: '/models/quinjet.glb',
-  arcReactor: '/models/arc_reactor.glb',
-  hallOfArmor: '/models/hall_of_armor.glb',
-  dumeRobot: '/models/dume_robot.glb',
-  nycLandmarks: '/models/nyc_landmarks.glb',
+  towerShell: '/models/velta_tower_shell.glb',
+  veltaSignage: '/models/velta_signage.glb',
+  horizonCrest: '/models/horizon_crest.glb',
+  vtolCraft: '/models/vtol_interceptor.glb',
+  pulseReactor: '/models/pulse_reactor.glb',
+  exoSuitBay: '/models/exo_suit_bay.glb',
+  roboArm: '/models/robo_arm.glb',
+  cityLandmarks: '/models/city_landmarks.glb',
   furnitureKit: '/models/furniture_kit.glb',
 } as const;
 

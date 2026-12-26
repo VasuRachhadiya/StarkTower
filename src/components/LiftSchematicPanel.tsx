@@ -29,7 +29,7 @@ export const LiftSchematicPanel: React.FC = () => {
   };
 
   return (
-    <aside className="fixed right-3 top-16 bottom-14 w-72 jarvis-glass rounded-xl p-3 flex flex-col gap-2.5 z-30 text-xs">
+    <aside className="fixed right-3 top-16 bottom-14 w-72 vera-glass rounded-xl p-3 flex flex-col gap-2.5 z-30 text-xs">
       <div className="flex items-center justify-between border-b border-cyan-400/20 pb-2">
         <div className="flex items-center gap-1.5">
           <ArrowUpDown className="w-4 h-4 text-cyan-300" />
@@ -130,7 +130,7 @@ export const LiftSchematicPanel: React.FC = () => {
         </div>
         <p className="text-[10px] text-slate-300 leading-snug">{selectedDef.description}</p>
 
-        {/* Destination selector (allow entering >55 on Public to test JARVIS restriction!) */}
+        {/* Destination selector (allow entering >55 on Public to test V.E.R.A. restriction) */}
         <div className="flex items-center gap-1.5">
           <label className="text-[10px] text-cyan-300 whitespace-nowrap">Dest Floor:</label>
           <select
@@ -163,12 +163,13 @@ export const LiftSchematicPanel: React.FC = () => {
           </button>
         </div>
 
-        {/* Playful MCU & Capacity Controls */}
+        {/* Capacity & Override Controls */}
         <div className="flex flex-col gap-1 pt-1 border-t border-cyan-500/15">
           <button
             type="button"
             onClick={() => triggerCapacityEasterEgg(selectedBank)}
             className="flex items-center justify-between px-2 py-1 rounded bg-slate-800/70 hover:bg-slate-700/70 text-slate-200 text-[10px] cursor-pointer"
+            aria-label="Test lift max capacity alert"
           >
             <span className="flex items-center gap-1">
               <Users className="w-3 h-3 text-amber-300" />
@@ -187,7 +188,7 @@ export const LiftSchematicPanel: React.FC = () => {
           >
             <span className="flex items-center gap-1">
               <Lock className="w-3 h-3" />
-              Agent Coulson Override
+              Director Override
             </span>
             <span>{coulsonOverride ? 'ON' : 'OFF'}</span>
           </button>

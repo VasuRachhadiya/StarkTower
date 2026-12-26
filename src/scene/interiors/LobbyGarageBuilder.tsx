@@ -6,7 +6,7 @@ import { getMarbleFloorTexture, getSignageBannerTexture } from '../../utils/text
 export const LobbyGarageInterior: React.FC = () => {
   const globeRef = useRef<THREE.Mesh>(null);
   const marbleTex = getMarbleFloorTexture();
-  const bannerTex = getSignageBannerTexture('STARK INDUSTRIES', '#051529', '#38bdf8');
+  const bannerTex = getSignageBannerTexture('VELTA DYNAMICS', '#051529', '#38bdf8');
 
   useFrame(({ clock }) => {
     if (globeRef.current) {
@@ -23,7 +23,7 @@ export const LobbyGarageInterior: React.FC = () => {
         <meshStandardMaterial map={marbleTex} roughness={0.18} metalness={0.15} />
       </mesh>
 
-      {/* Curved Stark Industries Reception Desk */}
+      {/* Curved Velta Dynamics Reception Desk */}
       <group position={[0, 0, 11.2]}>
         <mesh position={[0, 0.65, 0]} castShadow>
           <cylinderGeometry args={[3.4, 3.6, 1.3, 28, 1, false, Math.PI * 0.15, Math.PI * 0.7]} />
@@ -35,7 +35,7 @@ export const LobbyGarageInterior: React.FC = () => {
         </mesh>
       </group>
 
-      {/* Stark Expo Holographic Globe Sculpture */}
+      {/* Velta Innovation Holographic Globe Sculpture */}
       <group position={[-12, 0, 12.5]}>
         <mesh position={[0, 0.55, 0]}>
           <cylinderGeometry args={[2.1, 2.5, 1.1, 24]} />
@@ -81,7 +81,7 @@ export const LobbyGarageInterior: React.FC = () => {
         </group>
       ))}
 
-      {/* Rear Hidden Private Avengers Garage (concealed behind biometric blast door at z=-6.2) */}
+      {/* Rear Hidden Private Garage (concealed behind biometric blast door at z=-6.2) */}
       <mesh position={[0, 0.04, -13.5]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[48, 15]} />
         <meshStandardMaterial color="#1e242e" roughness={0.55} metalness={0.28} />
@@ -93,7 +93,7 @@ export const LobbyGarageInterior: React.FC = () => {
           <meshStandardMaterial color="#0f172a" metalness={0.7} roughness={0.35} />
         </mesh>
       ))}
-      {/* Tony Stark's Private Supercar Collection */}
+      {/* Private Performance Coupe Collection */}
       {[
         { x: -11, c: '#b91c1c' },
         { x: -4.5, c: '#e2e8f0' },

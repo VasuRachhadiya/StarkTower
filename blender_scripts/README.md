@@ -1,6 +1,6 @@
-# StarkTower Blender 3D Asset Pipeline
+# Velta Tower Blender 3D Asset Pipeline
 
-Modular Blender Python (`bpy`) scripts to procedurally generate and export Draco-compressed `.glb` assets for the StarkTower web application.
+Modular Blender Python (`bpy`) scripts to procedurally generate and export Draco-compressed `.glb` assets for the Velta Tower web application (100% original geometry — zero third-party copyrighted models).
 
 ## Requirements
 - Blender 3.6 LTS or 4.x (with built-in glTF 2.0 + Draco exporter)
@@ -16,14 +16,12 @@ blender --background --python blender_scripts/generate_furniture_and_nyc.py -- -
 
 ## Outputs
 All assets export into `public/models/` with Y-up orientation, applied transforms, PBR Principled BSDF materials, and Draco compression level 6:
-1. `stark_tower_shell.glb`
-2. `stark_signage.glb`
-3. `avengers_emblem.glb`
-4. `quinjet.glb`
-5. `arc_reactor.glb`
-6. `hall_of_armor.glb`
-7. `dume_robot.glb`
-8. `nyc_landmarks.glb`
+1. `velta_tower_shell.glb`
+2. `velta_signage.glb`
+3. `horizon_crest.glb`
+4. `vtol_interceptor.glb`
+5. `pulse_reactor.glb`
+6. `exo_suit_bay.glb`
+7. `robo_arm.glb`
+8. `city_landmarks.glb`
 9. `furniture_kit.glb`
-
-Note: The web app includes a full procedural Three.js fallback renderer so it runs immediately at 60 FPS even before these scripts are executed.

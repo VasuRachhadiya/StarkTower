@@ -11,7 +11,7 @@ import { FloorInterior } from './FloorInterior';
  *  - activeFloor
  *  - +/- 1 adjacent floors
  *  - linked duplex floors (e.g., F80–81 Penthouse, F76–78 Executive, F88–89 Apartments)
- *  - always mounts B3 Arc Reactor & F01 Lobby/Garage hero bases when nearby
+ *  - always mounts F01 Lobby/Garage hero base when nearby
  * Inactive floors render as lightweight instanced glow plates in ExteriorShell!
  */
 export const ActiveFloorStreamer: React.FC = () => {

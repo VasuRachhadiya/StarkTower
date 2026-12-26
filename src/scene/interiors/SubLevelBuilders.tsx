@@ -52,7 +52,7 @@ export const SubLevelInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
   if (floor.archetype === 'arc_reactor') {
     return (
       <group>
-        {/* Massive Self-Sustaining B3 Arc Reactor Chamber */}
+        {/* Massive Self-Sustaining B3 Pulse Reactor Chamber */}
         <group position={[0, 1.8, 12.2]}>
           <mesh ref={coreRef}>
             <cylinderGeometry args={[1.65, 1.65, 2.8, 24]} />
@@ -118,7 +118,7 @@ export const SubLevelInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
           <planeGeometry args={[52, 39]} />
           <meshStandardMaterial map={parkTex} roughness={0.82} />
         </mesh>
-        {/* Supercar & Audi R8 fleet bays */}
+        {/* Electric coupe & performance vehicle bays */}
         <CarModel position={[-18, 0, 12]} color="#e2e8f0" />
         <CarModel position={[-13, 0, 12]} color="#dc2626" />
         <CarModel position={[-8, 0, 12]} color="#0f172a" />

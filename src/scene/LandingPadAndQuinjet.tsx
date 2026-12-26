@@ -9,8 +9,8 @@ interface Props {
 }
 
 /**
- * Floor 80 Cantilevered Landing Pad, animated Armor-Removal Walkway,
- * aviation guide lights, and sleek parked/hovering Quinjet.
+ * Floor 80 Cantilevered Landing Pad, animated Exo-Suit Gantry Walkway,
+ * aviation guide lights, and sleek parked/hovering VTOL Interceptor.
  */
 export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
   const quinjetHovering = useTowerStore((s) => s.quinjetHovering);
@@ -30,7 +30,7 @@ export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
       jetRef.current.rotation.z = quinjetHovering ? Math.sin(t * 1.4) * 0.04 : 0;
       jetRef.current.rotation.x = quinjetHovering ? Math.cos(t * 1.1) * 0.025 : 0;
     }
-    // Animated Iron Man Armor-Removal Walkway plates sliding rhythmically open/closed
+    // Animated Exo-Suit Gantry Walkway plates sliding rhythmically open/closed
     const slide = quinjetHovering ? 0.85 : 0.15 + (Math.sin(t * 0.8) * 0.5 + 0.5) * 0.35;
     if (gantryLeftRef.current) gantryLeftRef.current.position.x = -1.6 - slide;
     if (gantryRightRef.current) gantryRightRef.current.position.x = 1.6 + slide;
@@ -76,7 +76,7 @@ export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
         </React.Fragment>
       ))}
 
-      {/* Glowing Avengers "A" / Helipad landing ring */}
+      {/* Glowing Horizon landing ring */}
       <mesh position={[0, 0.04, 3.0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[5.4, 5.95, 48]} />
         <meshStandardMaterial color={trimColor} emissive={trimColor} emissiveIntensity={night ? 2.2 : 1.1} toneMapped={false} />
@@ -96,7 +96,7 @@ export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
         ))}
       </group>
 
-      {/* Automated Iron Man Armor-Removal Walkway leading from F80 glass doors onto pad */}
+      {/* Automated Exo-Suit Gantry Walkway leading from F80 glass doors onto pad */}
       <group position={[0, 0.05, -7.8]}>
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[3.6, 0.1, 8.8]} />
@@ -125,7 +125,7 @@ export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
         ))}
       </group>
 
-      {/* Sleek Detailed Quinjet (click to toggle VTOL hover mode!) */}
+      {/* Sleek Detailed VTOL Interceptor (click to toggle hover mode!) */}
       <group
         ref={jetRef}
         position={[0, 0.45, 3.2]}

@@ -13,11 +13,11 @@ const CITY_TOWER_COUNT = 210;
 const TRAFFIC_COUNT = 90;
 
 /**
- * 360° Midtown Manhattan Environment:
- * - Grand Central Terminal + Park Ave elevated viaduct directly at foot of Stark Tower
- * - Chrysler Building (glowing Art Deco crown) to East-Northeast
- * - Empire State Building to South-Southwest
- * - East River & suspension bridges, Central Park greenery to North
+ * 360° Midtown Skyline Environment (Original Architectural Layout):
+ * - Central Transit Terminal + elevated viaduct directly at foot of Velta Tower
+ * - Art Deco East Spire to East-Northeast
+ * - Midtown South Spire to South-Southwest
+ * - East Channel & suspension bridges, Central Parkland greenery to North
  * - 210 Instanced surrounding skyscrapers + animated yellow cabs/traffic + drifting clouds + beacons
  */
 export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
@@ -33,7 +33,7 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
   const night = timeOfDay === 'night';
   const sunset = timeOfDay === 'sunset';
 
-  // Deterministic Midtown skyline layout leaving Stark Tower + Grand Central + avenues clear
+  // Deterministic skyline layout leaving Velta Tower + Central Terminal + avenues clear
   const towerData = useMemo(() => {
     const arr: Array<{ x: number; z: number; w: number; d: number; h: number; shade: string }> = [];
     const shades = night
@@ -52,11 +52,11 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
       const dist = 78 + Math.pow(rand(), 0.78) * 390;
       const x = Math.cos(angle) * dist;
       const z = Math.sin(angle) * dist;
-      // Leave Park Ave corridor, Grand Central (+Z), Central Park (-Z far), East River (+X far) clear
+      // Leave front corridor, Central Terminal (+Z), Central Parkland (-Z far), East Channel (+X far) clear
       if (Math.abs(x) < 36 && z > -20 && z < 115) continue;
       if (x > 400) continue; // East River
       if (z < -265 && Math.abs(x) < 220) continue; // Central Park
-      // Leave space for Chrysler & Empire State landmarks
+      // Leave space for East Deco & South Midtown spires
       if (Math.hypot(x - 210, z - -38) < 48) continue;
       if (Math.hypot(x - -185, z - 240) < 58) continue;
       const w = 16 + rand() * 24;
@@ -182,8 +182,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         />
       </mesh>
 
-      {/* Grand Central Terminal (directly at base of Stark Tower on +Z / 42nd St) */}
-      <group position={[0, 0, 42]} name="grand-central">
+      {/* Central Transit Terminal (directly at base of Velta Tower on +Z) */}
+      <group position={[0, 0, 42]} name="central-terminal">
         <mesh position={[0, 9.5, 0]} castShadow receiveShadow>
           <boxGeometry args={[64, 19, 24]} />
           <meshStandardMaterial color={night ? '#4e483f' : '#b7ad9a'} roughness={0.78} metalness={0.08} />
@@ -204,7 +204,7 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
             />
           </mesh>
         ))}
-        {/* Park Avenue Elevated Viaduct arms wrapping around Grand Central */}
+        {/* Elevated Viaduct arms wrapping around Central Terminal */}
         <mesh position={[-36, 4.2, -16]}>
           <boxGeometry args={[9, 0.9, 68]} />
           <meshStandardMaterial color="#475569" roughness={0.7} />
@@ -213,7 +213,7 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
           <boxGeometry args={[9, 0.9, 68]} />
           <meshStandardMaterial color="#475569" roughness={0.7} />
         </mesh>
-        {/* Streetlamps along Park Ave front plaza */}
+        {/* Streetlamps along front plaza */}
         {[-22, -11, 11, 22].map((lx) => (
           <group key={lx} position={[lx, 0, 20]}>
             <mesh position={[0, 3.2, 0]}>
@@ -244,8 +244,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         <meshStandardMaterial emissive="#fef08a" emissiveIntensity={night ? 0.5 : 0.12} roughness={0.4} metalness={0.35} />
       </instancedMesh>
 
-      {/* Chrysler Building (East-Northeast iconic Art Deco crown!) */}
-      <group position={[210, 0, -38]} name="chrysler-building">
+      {/* Art Deco East Spire (East-Northeast iconic terraced crown) */}
+      <group position={[210, 0, -38]} name="east-deco-spire">
         <mesh position={[0, 48, 0]} castShadow>
           <boxGeometry args={[42, 96, 42]} />
           <meshStandardMaterial map={cityTex} color="#9c968b" roughness={0.62} metalness={0.2} />
@@ -272,8 +272,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         </mesh>
       </group>
 
-      {/* Empire State Building (South-Southwest!) */}
-      <group position={[-185, 0, 240]} name="empire-state-building">
+      {/* Midtown South Spire (South-Southwest) */}
+      <group position={[-185, 0, 240]} name="south-midtown-spire">
         <mesh position={[0, 28, 0]}>
           <boxGeometry args={[62, 56, 46]} />
           <meshStandardMaterial map={cityTex} color="#8f897e" roughness={0.72} />
@@ -305,8 +305,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         />
       </instancedMesh>
 
-      {/* East River + Suspension Bridge Silhouettes (+X edge) */}
-      <group position={[540, -0.02, 0]} name="east-river">
+      {/* East Channel + Suspension Bridge Silhouettes (+X edge) */}
+      <group position={[540, -0.02, 0]} name="east-channel">
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[260, 1100]} />
           <meshPhysicalMaterial
@@ -329,8 +329,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         ))}
       </group>
 
-      {/* Central Park Greenery (North / -Z) */}
-      <group name="central-park">
+      {/* Central Parkland Greenery (North / -Z) */}
+      <group name="central-parkland">
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, -370]}>
           <planeGeometry args={[430, 230]} />
           <meshStandardMaterial color={night ? '#0c2618' : '#1f5130'} roughness={0.96} />

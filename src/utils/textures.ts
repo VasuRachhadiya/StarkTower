@@ -103,7 +103,7 @@ export function getCodeScreenTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, w, 18);
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 10px monospace';
-    ctx.fillText('STARK-OS // MODULE.TSX', 8, 12);
+    ctx.fillText('VELTA-OS // MODULE.TSX', 8, 12);
     const colors = ['#38bdf8', '#a855f7', '#34d399', '#fbbf24', '#e2e8f0'];
     for (let i = 0; i < 11; i++) {
       const indent = (i % 3) * 12;

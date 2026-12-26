@@ -1,7 +1,7 @@
 """
-StarkTower Modular Furniture & NYC Landmark Silhouettes (Blender Python / bpy)
+Velta Tower Modular Furniture & Original City Skyline Silhouettes (Blender Python / bpy)
 Exports Draco-compressed .glb files:
-  - nyc_landmarks.glb (Chrysler Building & Empire State Building silhouettes)
+  - city_landmarks.glb (original Art Deco East Spire & Midtown South Spire silhouettes)
   - furniture_kit.glb (modular desk, chair, sofa, server rack)
 
 Usage:
@@ -64,27 +64,27 @@ def export_glb(out_dir, name):
     print(f"Exported {path}")
 
 
-def build_nyc_landmarks(out):
+def build_city_landmarks(out):
     reset_scene()
     stone = mat("Limestone", (0.58, 0.56, 0.52), metallic=0.1, roughness=0.75)
     crown_glow = mat("ArtDecoGlow", (1.0, 0.96, 0.85), emission=(1.0, 0.92, 0.72), strength=3.0)
 
-    # Chrysler Building
-    box("ChryslerBase", (38, 38, 90), (0, 0, 45), stone)
-    box("ChryslerShaft", (26, 26, 155), (0, 0, 165), stone)
+    # Art Deco East Spire
+    box("EastSpireBase", (38, 38, 90), (0, 0, 45), stone)
+    box("EastSpireShaft", (26, 26, 155), (0, 0, 165), stone)
     for tier in range(5):
         s = 22 - tier * 3.5
-        box(f"ChryslerCrown_{tier}", (s, s, 9), (0, 0, 246 + tier * 8.5), crown_glow)
+        box(f"EastSpireCrown_{tier}", (s, s, 9), (0, 0, 246 + tier * 8.5), crown_glow)
     bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=3.5, depth=48, location=(0, 0, 310))
     bpy.context.active_object.data.materials.append(stone)
 
-    # Empire State Building
-    box("ESBBase", (56, 40, 50), (140, 0, 25), stone)
-    box("ESBShaft", (34, 26, 265), (140, 0, 180), stone)
-    box("ESBCrown", (20, 18, 40), (140, 0, 330), stone)
+    # Midtown South Spire
+    box("SouthSpireBase", (56, 40, 50), (140, 0, 25), stone)
+    box("SouthSpireShaft", (34, 26, 265), (140, 0, 180), stone)
+    box("SouthSpireCrown", (20, 18, 40), (140, 0, 330), stone)
     bpy.ops.mesh.primitive_cylinder_add(radius=4.5, depth=52, location=(140, 0, 376))
     bpy.context.active_object.data.materials.append(crown_glow)
-    export_glb(out, "nyc_landmarks.glb")
+    export_glb(out, "city_landmarks.glb")
 
 
 def build_furniture_kit(out):
@@ -109,7 +109,7 @@ def build_furniture_kit(out):
 
 def main():
     args = parse_args()
-    build_nyc_landmarks(args.output)
+    build_city_landmarks(args.output)
     build_furniture_kit(args.output)
 
 

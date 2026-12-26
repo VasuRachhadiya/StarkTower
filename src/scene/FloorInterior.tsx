@@ -82,7 +82,7 @@ export const FloorInterior: React.FC<FloorInteriorProps> = ({ floor, isPrimaryAc
         <InteractiveDoor key={door.id} door={door} />
       ))}
 
-      {/* Animated Floor-Specific NPCs & Avengers Heroes */}
+      {/* Animated Floor-Specific NPCs & Resident Characters */}
       <LivingNPCs npcs={floor.npcs} />
 
       {/* Subtle Floating Floor Header Tag on Primary Active Floor */}

@@ -29,7 +29,7 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     case 'penthouse_lower':
       return (
         <group>
-          {/* Iconic Sunken Avengers Lounge Sofas */}
+          {/* Sunken Lounge Sofas */}
           {[-9.8, -6.4].map((sx) => (
             <mesh key={sx} position={[sx, 0.42, 7.6]}>
               <boxGeometry args={[3.0, 0.84, 1.3]} />
@@ -197,9 +197,9 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     case 'avengers_apartments': {
       const colors =
         floor.floor === 88
-          ? ['#1d4ed8', '#991b1b', '#d97706'] // Steve / Natasha / Thor
+          ? ['#1d4ed8', '#991b1b', '#d97706'] // Cole / Sora / Magnus
           : floor.floor === 89
-            ? ['#0284c7', '#6d28d9', '#15803d'] // Tony&Pepper / Clint / Bruce
+            ? ['#0284c7', '#6d28d9', '#15803d'] // Marcus&Elena / Owen / Ravi
             : ['#7c3aed', '#0284c7', '#475569'];
       return (
         <group>
@@ -253,7 +253,7 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     case 'banner_lab':
       return (
         <group>
-          {/* Glowing DNA / Chitauri Bio Containment Cylinders */}
+          {/* Bio-Tech Containment Cylinders */}
           {[-4.2, 4.2].map((cx) => (
             <mesh key={cx} position={[cx, 1.35, 4.8]}>
               <cylinderGeometry args={[0.72, 0.72, 2.7, 18]} />
@@ -271,7 +271,7 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     case 'medical_cradle':
       return (
         <group>
-          {/* Glowing Regeneration Cradle (Vision Origin!) */}
+          {/* Glowing Bio-Regeneration Pod */}
           <group position={[0, 0, 4.6]}>
             <mesh position={[0, 0.55, 0]}>
               <boxGeometry args={[1.6, 0.7, 2.8]} />
@@ -296,7 +296,7 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     case 'apex_ai_core':
       return (
         <group>
-          {/* Central Golden-Orange & Cyan J.A.R.V.I.S. AI Neural Sphere */}
+          {/* Central Golden-Orange & Cyan V.E.R.A. AI Neural Sphere */}
           <group position={[0, 1.85, 4.2]}>
             <mesh ref={spinRef}>
               <icosahedronGeometry args={[1.25, 2]} />

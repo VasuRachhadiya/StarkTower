@@ -10,49 +10,52 @@
     padding: 0;
     overflow: hidden;
     background: #020617;
-    font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* WCAG 2.1 AA visible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
   }
 }
 
 .font-display {
-  font-family: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
+  font-family: 'Bahnschrift', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
 }
 
-.jarvis-glass {
-  background: linear-gradient(135deg, rgba(2, 16, 36, 0.82), rgba(4, 24, 48, 0.68));
+.vera-glass {
+  background: linear-gradient(135deg, rgba(2, 16, 36, 0.88), rgba(4, 24, 48, 0.78));
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.34);
   box-shadow:
     0 0 24px rgba(14, 165, 233, 0.14),
-    inset 0 1px 0 rgba(186, 230, 253, 0.16);
+    inset 0 1px 0 rgba(186, 230, 253, 0.18);
 }
 
-.jarvis-glow-text {
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+.vera-glow-text {
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
-/* Custom sleek cyan scrollbars */
-.jarvis-scroll::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+/* Allow scrolling inside legal / compliance views */
+.legal-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
-.jarvis-scroll::-webkit-scrollbar-track {
-  background: rgba(2, 12, 27, 0.5);
+
+.vera-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-.jarvis-scroll::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.4);
+.vera-scroll::-webkit-scrollbar-track {
+  background: rgba(2, 12, 27, 0.55);
+}
+.vera-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.45);
   border-radius: 999px;
 }
-.jarvis-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.72);
-}
-
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-.jarvis-scanline {
-  animation: scanline 8s linear infinite;
+.vera-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.78);
 }
