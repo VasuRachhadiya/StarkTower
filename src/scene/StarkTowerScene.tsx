@@ -135,7 +135,7 @@ export const StarkTowerScene: React.FC = () => {
         mid={lockdown ? '#450a0a' : lp.skyMid}
         horizon={lockdown ? '#7f1d1d' : lp.skyHorizon}
       />
-      <fog attach="fog" args={[lockdown ? '#260808' : lp.fog, 620, 1750]} />
+      <fog attach="fog" args={[lockdown ? '#260808' : lp.fog, 1050, 2600]} />
 
       <ambientLight intensity={lp.ambient} />
       <hemisphereLight args={[lp.hemiSky, lp.hemiGround, lp.hemiIntensity]} />
@@ -155,8 +155,8 @@ export const StarkTowerScene: React.FC = () => {
       />
       <directionalLight position={[-190, 210, -190]} intensity={0.78} color="#8fd3ff" />
 
-      {/* Crisp local procedural IBL reflections (zero CDN network requests) */}
-      <Environment resolution={128} frames={1} environmentIntensity={timeOfDay === 'night' ? 0.55 : 0.78}>
+      {/* Crisp 256px local procedural IBL reflections (zero CDN network requests) */}
+      <Environment resolution={256} frames={1} environmentIntensity={timeOfDay === 'night' ? 0.45 : 0.62}>
         <Lightformer form="ring" intensity={1.9} position={[0, 12, 0]} rotation={[Math.PI / 2, 0, 0]} scale={22} color={lp.envTop} />
         <Lightformer form="rect" intensity={2.5} position={[-14, 6, 8]} rotation={[0, Math.PI / 3, 0]} scale={[14, 8, 1]} color={lp.envAccent} />
         <Lightformer form="rect" intensity={1.2} position={[14, 4, -8]} rotation={[0, -Math.PI / 3, 0]} scale={[14, 8, 1]} color="#7dd3fc" />

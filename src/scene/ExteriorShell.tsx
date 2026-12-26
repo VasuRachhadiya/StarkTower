@@ -32,14 +32,21 @@ function makePlanShape(floorNum: number): THREE.Shape {
   return s;
 }
 
-/** Extrude a crisp tier volume between floor `fromFloor` and `toFloor`. */
-function makeTierGeo(sampleFloor: number, height: number): THREE.ExtrudeGeometry {
+/** Extrude a crisp tier volume and normalize ExtrudeGeometry world-meter UVs so textures NEVER blur or moiré! */
+function makeTierGeo(sampleFloor: number, height: number, tileMeters = 46): THREE.ExtrudeGeometry {
   const g = new THREE.ExtrudeGeometry(makePlanShape(sampleFloor), {
     depth: height,
     bevelEnabled: false,
-    curveSegments: 28,
+    curveSegments: 32,
   });
+  // Normalize UVs BEFORE rotating: 1 texture tile = `tileMeters × tileMeters` (10 crisp floors per vertical tile!)
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, uv.getX(i) / tileMeters, uv.getY(i) / tileMeters);
+  }
+  uv.needsUpdate = true;
   g.rotateX(-Math.PI / 2);
+  g.computeVertexNormals();
   return g;
 }
 
@@ -317,36 +324,27 @@ export const ExteriorShell: React.FC<ExteriorShellProps> = ({ timeOfDay }) => {
 
           {/* UPPER SWEEPING HALF-OVAL CRESCENT GLASS SUPERSTRUCTURE (F59–F93) */}
           <mesh geometry={rdHalfOvalGeo} position={[-0.5, getFloorY(59), -0.5]} castShadow>
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               map={starkGlassTex}
-              color={lockdown ? '#7f1d1d' : '#4a90c4'}
-              roughness={0.1}
-              metalness={0.82}
-              reflectivity={0.95}
-              transparent
-              opacity={night ? 0.84 : 0.78}
+              color={lockdown ? '#7f1d1d' : '#5aa6dc'}
+              roughness={0.22}
+              metalness={0.48}
             />
           </mesh>
           <mesh geometry={execHalfOvalGeo} position={[-1.2, getFloorY(76), -0.6]} castShadow>
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               map={starkGlassTex}
-              color={lockdown ? '#7f1d1d' : '#58a6df'}
-              roughness={0.08}
-              metalness={0.84}
-              reflectivity={0.95}
-              transparent
-              opacity={night ? 0.82 : 0.76}
+              color={lockdown ? '#7f1d1d' : '#6cb6ea'}
+              roughness={0.2}
+              metalness={0.5}
             />
           </mesh>
           <mesh geometry={upperHalfOvalGeo} position={[-2.6, getFloorY(82), -1.4]} castShadow>
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               map={starkGlassTex}
-              color={lockdown ? '#7f1d1d' : '#6cb9ee'}
-              roughness={0.08}
-              metalness={0.86}
-              reflectivity={0.95}
-              transparent
-              opacity={night ? 0.84 : 0.78}
+              color={lockdown ? '#7f1d1d' : '#7ac2f2'}
+              roughness={0.2}
+              metalness={0.52}
             />
           </mesh>
         </>

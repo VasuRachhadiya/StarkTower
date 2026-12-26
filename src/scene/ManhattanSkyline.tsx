@@ -6,6 +6,7 @@ import type { TimeOfDay } from '../types/tower';
 import {
   getCityTowerWindowTexture,
   getGrandCentralStoneTexture,
+  getRiverWaterTexture,
   getRoadAsphaltTexture,
   getSidewalkTexture,
 } from '../utils/textures';
@@ -40,9 +41,9 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
   const roadTex = useMemo(() => getRoadAsphaltTexture(), []);
   const sidewalkTex = useMemo(() => getSidewalkTexture(), []);
   const gctStoneTex = useMemo(() => getGrandCentralStoneTexture(), []);
-
   const night = timeOfDay === 'night';
   const sunset = timeOfDay === 'sunset';
+  const riverTex = useMemo(() => getRiverWaterTexture(night), [night]);
 
   const towerData = useMemo(() => {
     const arr: Array<{ x: number; z: number; w: number; d: number; h: number; shade: string }> = [];
@@ -375,15 +376,15 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         />
       </instancedMesh>
 
-      {/* East River + Suspension Bridge Silhouettes */}
+      {/* East River + Suspension Bridge Silhouettes (crisp procedural wave texture — ZERO blurry cubemap reflection!) */}
       <group position={[540, -0.4, 0]} name="east-river">
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[260, 1100]} />
-          <meshPhysicalMaterial
-            color={night ? '#04142b' : '#0f4470'}
-            roughness={0.14}
-            metalness={0.85}
-            reflectivity={0.95}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[280, 1280]} />
+          <meshStandardMaterial
+            map={riverTex}
+            color={night ? '#163d61' : '#2a6f9e'}
+            roughness={0.42}
+            metalness={0.28}
           />
         </mesh>
         <mesh position={[0, 26, -70]}>

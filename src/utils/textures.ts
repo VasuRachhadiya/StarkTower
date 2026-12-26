@@ -31,24 +31,59 @@ function makeTex(
   return tex;
 }
 
+/** Crisp East River water surface texture with directional current & subtle specular ripples (eliminates blurry flat reflection!). */
+export function getRiverWaterTexture(night: boolean): THREE.CanvasTexture {
+  return makeTex(
+    `river-water-${night ? 'n' : 'd'}`,
+    512,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = night ? '#0a2540' : '#185482';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 420; i++) {
+        const y = (i * 29) % h;
+        const x = (i * 97 + Math.floor(i / 5) * 31) % w;
+        const len = 36 + (i % 7) * 18;
+        ctx.fillStyle =
+          i % 3 === 0
+            ? night
+              ? 'rgba(56, 189, 248, 0.18)'
+              : 'rgba(186, 230, 253, 0.28)'
+            : 'rgba(2, 16, 36, 0.25)';
+        ctx.fillRect(x, y, len, 3);
+      }
+      // Subtle crisp bridge reflection highlights
+      ctx.strokeStyle = night ? 'rgba(125,211,252,0.12)' : 'rgba(224,242,254,0.18)';
+      ctx.lineWidth = 2;
+      for (let y = 16; y < h; y += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y + 6);
+        ctx.stroke();
+      }
+    },
+    4,
+    14,
+  );
+}
+
 /** Authentic MetLife / 200 Park Ave precast limestone & vertical mullion grid facade (F01–F59). */
 export function getMetLifeFacadeTexture(night: boolean): THREE.CanvasTexture {
   return makeTex(
     `metlife-${night ? 'n' : 'd'}`,
-    512,
+    1024,
     1024,
     (ctx, w, h) => {
-      ctx.fillStyle = night ? '#272c35' : '#8b8f94';
+      ctx.fillStyle = night ? '#2c3440' : '#9ca3ab';
       ctx.fillRect(0, 0, w, h);
-      const cols = 16;
-      const rows = 30;
+      const cols = 12;
+      const rows = 10;
       const cw = w / cols;
       const rh = h / rows;
 
       for (let r = 0; r < rows; r++) {
-        // Horizontal concrete spandrel
-        ctx.fillStyle = night ? '#353c48' : '#a4a8ad';
-        ctx.fillRect(0, r * rh, w, rh * 0.36);
+        ctx.fillStyle = night ? '#3c4554' : '#b5bac0';
+        ctx.fillRect(0, r * rh, w, rh * 0.34);
         for (let c = 0; c < cols; c++) {
           const rnd = Math.sin(r * 17.3 + c * 91.7) * 43758.5453;
           const v = rnd - Math.floor(rnd);
@@ -59,21 +94,20 @@ export function getMetLifeFacadeTexture(night: boolean): THREE.CanvasTexture {
                 : v > 0.56
                   ? '#bae6fd'
                   : v > 0.38
-                    ? '#2b394e'
-                    : '#131922';
+                    ? '#2b3d54'
+                    : '#141c28';
           } else {
-            ctx.fillStyle = v > 0.6 ? '#2a4663' : '#1b2f45';
+            ctx.fillStyle = v > 0.58 ? '#31577a' : '#203c58';
           }
-          ctx.fillRect(c * cw + 3, r * rh + rh * 0.38, cw - 6, rh * 0.58);
+          ctx.fillRect(c * cw + 6, r * rh + rh * 0.36, cw - 12, rh * 0.58);
         }
       }
-      // Sharp vertical precast limestone fins
-      ctx.fillStyle = night ? '#3a424e' : '#b2b6ba';
+      ctx.fillStyle = night ? '#465060' : '#c2c7cc';
       for (let c = 0; c <= cols; c++) {
-        ctx.fillRect(c * cw - 2, 0, 4, h);
+        ctx.fillRect(c * cw - 4, 0, 8, h);
       }
     },
-    2,
+    1,
     1,
   );
 }
@@ -82,45 +116,45 @@ export function getMetLifeFacadeTexture(night: boolean): THREE.CanvasTexture {
 export function getStarkGlassTexture(night: boolean): THREE.CanvasTexture {
   return makeTex(
     `stark-glass-${night ? 'n' : 'd'}`,
-    512,
-    512,
+    1024,
+    1024,
     (ctx, w, h) => {
       const grad = ctx.createLinearGradient(0, 0, w, h);
       if (night) {
-        grad.addColorStop(0, '#07223d');
-        grad.addColorStop(0.5, '#0b365e');
-        grad.addColorStop(1, '#041426');
+        grad.addColorStop(0, '#072442');
+        grad.addColorStop(0.5, '#0d3d68');
+        grad.addColorStop(1, '#061a30');
       } else {
-        grad.addColorStop(0, '#2a6496');
-        grad.addColorStop(0.45, '#5b9bd5');
-        grad.addColorStop(1, '#1d466e');
+        grad.addColorStop(0, '#2a6ea3');
+        grad.addColorStop(0.5, '#5da6de');
+        grad.addColorStop(1, '#1f4f7d');
       }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      const cols = 12;
+      const cols = 10;
       const rows = 10;
       const cw = w / cols;
       const rh = h / rows;
       for (let r = 0; r < rows; r++) {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-        ctx.fillRect(0, r * rh, w, 4);
+        ctx.fillStyle = 'rgba(12, 22, 38, 0.85)';
+        ctx.fillRect(0, r * rh, w, 8);
         for (let c = 0; c < cols; c++) {
           const rnd = Math.sin(r * 23.1 + c * 61.9) * 19341.3;
           const v = rnd - Math.floor(rnd);
-          if (night && v > 0.58) {
-            ctx.fillStyle = v > 0.82 ? 'rgba(186,230,253,0.9)' : 'rgba(56,189,248,0.52)';
-            ctx.fillRect(c * cw + 3, r * rh + 6, cw - 6, rh - 9);
-          } else if (!night && v > 0.65) {
-            ctx.fillStyle = 'rgba(224,242,254,0.28)';
-            ctx.fillRect(c * cw + 3, r * rh + 6, cw - 6, rh - 9);
+          if (night && v > 0.54) {
+            ctx.fillStyle = v > 0.8 ? 'rgba(186,230,253,0.9)' : 'rgba(56,189,248,0.55)';
+            ctx.fillRect(c * cw + 6, r * rh + 11, cw - 12, rh - 16);
+          } else if (!night && v > 0.62) {
+            ctx.fillStyle = 'rgba(224,242,254,0.32)';
+            ctx.fillRect(c * cw + 6, r * rh + 11, cw - 12, rh - 16);
           }
         }
       }
-      // Crisp gunmetal mullions
-      ctx.fillStyle = '#0c1524';
+      // Sharp gunmetal vertical mullions
+      ctx.fillStyle = '#0b1524';
       for (let c = 0; c <= cols; c++) {
-        ctx.fillRect(c * cw - 1.5, 0, 3, h);
+        ctx.fillRect(c * cw - 3, 0, 6, h);
       }
     },
     1,
