@@ -118,7 +118,7 @@ export const StarkTowerScene: React.FC = () => {
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: [145, 225, 315], fov: 42, near: 0.35, far: 2600 }}
+      camera={{ position: [215, 315, 445], fov: 44, near: 0.1, far: 3000 }}
       gl={{
         antialias: true,
         powerPreference: 'high-performance',

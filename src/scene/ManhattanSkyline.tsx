@@ -63,7 +63,7 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
       const x = Math.cos(angle) * dist;
       const z = Math.sin(angle) * dist;
       // Keep Park Ave corridor, Grand Central Terminal (+Z), Central Park (-Z far), East River (+X) completely clear!
-      if (Math.abs(x) < 48 && z > -28 && z < 126) continue;
+      if (Math.abs(x) < 68 && z > -42 && z < 152) continue;
       if (x > 400) continue;
       if (z < -265 && Math.abs(x) < 220) continue;
       if (Math.hypot(x - 210, z - -38) < 52) continue; // Chrysler
@@ -83,8 +83,8 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
       const axis: 'x' | 'z' = i % 2 === 0 ? 'x' : 'z';
       const dir: 1 | -1 = i % 4 < 2 ? 1 : -1;
       const laneOffset = axis === 'x'
-        ? (dir > 0 ? 69 : 77) + (i % 2) * 3.0 // 42nd Street cleanly south of Grand Central!
-        : (dir > 0 ? -49 : -57) + (i % 2) * 3.0; // Vanderbilt / Madison Ave cleanly west of plaza!
+        ? (dir > 0 ? 86 : 94) + (i % 2) * 3.0 // 42nd Street cleanly south of Grand Central!
+        : (dir > 0 ? -64 : -72) + (i % 2) * 3.0; // Vanderbilt / Madison Ave cleanly west of plaza!
       const speed = 15 + (i % 7) * 2.4;
       const color = i % 3 === 0 ? '#facc15' : i % 3 === 1 ? '#f1f5f9' : '#ef4444';
       items.push({ laneAxis: axis, offset: laneOffset, pos: -280 + (i / TRAFFIC_COUNT) * 560, speed, dir, color });
@@ -175,54 +175,50 @@ export const ManhattanSkyline: React.FC<ManhattanProps> = ({ timeOfDay }) => {
         <meshStandardMaterial color={groundColor} roughness={0.95} metalness={0.05} />
       </mesh>
 
-      {/* === LAYER 2: CRISP ASPHALT AVENUES (y = -0.18, ZERO overlap with sidewalks or bedrock!) === */}
-      <mesh position={[0, -0.18, 73]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} receiveShadow>
-        <planeGeometry args={[20, 620]} />
+      {/* === LAYER 2: CRISP ASPHALT AVENUES (y = -0.18, strictly outside huge 86×52 base!) === */}
+      <mesh position={[0, -0.18, 90]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} receiveShadow>
+        <planeGeometry args={[20, 660]} />
         <meshStandardMaterial map={roadTex} roughness={0.92} />
       </mesh>
-      <mesh position={[-53, -0.18, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[18, 620]} />
+      <mesh position={[-68, -0.18, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[18, 660]} />
         <meshStandardMaterial map={roadTex} roughness={0.92} />
       </mesh>
-      <mesh position={[53, -0.18, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[18, 620]} />
+      <mesh position={[68, -0.18, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[18, 660]} />
         <meshStandardMaterial map={roadTex} roughness={0.92} />
       </mesh>
-      <mesh position={[0, -0.18, -42]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} receiveShadow>
-        <planeGeometry args={[18, 620]} />
+      <mesh position={[0, -0.18, -56]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} receiveShadow>
+        <planeGeometry args={[18, 660]} />
         <meshStandardMaterial map={roadTex} roughness={0.92} />
       </mesh>
 
-      {/* === LAYER 3: RAISED CONCRETE PLAZA SIDEWALKS (strictly outside tower podium z = -19..+19 to prevent Z-fighting!) === */}
+      {/* === LAYER 3: RAISED CONCRETE PLAZA SIDEWALKS (strictly outside 86×52 tower base!) === */}
       {!showBasementPit && (
         <>
-          {/* Front plaza connecting tower entrance (z=19.2) to Grand Central (z=33.5) and 42nd St (z=61.5) */}
-          <mesh position={[0, -0.06, 40.3]} receiveShadow>
-            <boxGeometry args={[86, 0.2, 42.2]} />
+          <mesh position={[0, -0.06, 53]} receiveShadow>
+            <boxGeometry args={[118, 0.2, 54]} />
             <meshStandardMaterial map={sidewalkTex} color={night ? '#475569' : '#c6cbd2'} roughness={0.86} />
           </mesh>
-          {/* Rear plaza apron behind tower (z=-32..-19.2) */}
-          <mesh position={[0, -0.06, -25.6]} receiveShadow>
-            <boxGeometry args={[86, 0.2, 12.8]} />
+          <mesh position={[0, -0.06, -36]} receiveShadow>
+            <boxGeometry args={[118, 0.2, 20]} />
             <meshStandardMaterial map={sidewalkTex} color={night ? '#475569' : '#c6cbd2'} roughness={0.86} />
           </mesh>
-          {/* Side aprons flanking MetLife podium */}
-          {[-36.5, 36.5].map((sx) => (
+          {[-51, 51].map((sx) => (
             <mesh key={sx} position={[sx, -0.06, 0]} receiveShadow>
-              <boxGeometry args={[13, 0.2, 38.4]} />
+              <boxGeometry args={[16, 0.2, 52]} />
               <meshStandardMaterial map={sidewalkTex} color={night ? '#475569' : '#c6cbd2'} roughness={0.86} />
             </mesh>
           ))}
         </>
       )}
-      {/* Curb edge border framing the tower front plaza */}
-      <mesh position={[0, 0.05, 61.5]}>
-        <boxGeometry args={[86.4, 0.14, 0.6]} />
+      <mesh position={[0, 0.05, 80.3]}>
+        <boxGeometry args={[118.4, 0.14, 0.6]} />
         <meshStandardMaterial color="#334155" roughness={0.78} />
       </mesh>
 
-      {/* === GRAND CENTRAL TERMINAL (z = +44, COMPLETELY SEPARATE from Stark Tower podium z = -19..+19!) === */}
-      <group position={[0, 0.04, 44]} name="grand-central">
+      {/* === GRAND CENTRAL TERMINAL (z = +58, COMPLETELY CLEAR of 86×52 Stark Tower base!) === */}
+      <group position={[0, 0.04, 58]} name="grand-central">
         {/* Main Beaux-Arts Limestone Volume */}
         <mesh position={[0, 9.2, 0]} castShadow receiveShadow>
           <boxGeometry args={[58, 18.4, 21]} />

@@ -141,8 +141,8 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
   // Hero establishing view looking up toward cantilevered pad & VELTA sign
   cameraRequest: {
     id: 1,
-    position: [148, 225, 290],
-    target: [0, 168, 0],
+    position: [215, 315, 445],
+    target: [0, 220, 0],
     instant: true,
   },
 
@@ -289,7 +289,7 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
 
   focusExteriorHero: () => {
     set({ activeRoomDoorId: null, activeRoomLabel: null });
-    get().requestCamera([148, 225, 290], [0, 168, 0], false, 'Midtown Manhattan Exterior');
+    get().requestCamera([215, 315, 445], [0, 220, 0], false, 'Midtown Manhattan Exterior');
   },
 
   focusFloor: (floor, angle = 'overview') => {

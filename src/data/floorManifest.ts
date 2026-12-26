@@ -1,7 +1,9 @@
 import {
   ALL_FLOORS,
+  FLOOR_HEIGHT,
   formatFloorCode,
   getFloorFootprint,
+  getFloorY,
   getNextFloorDown,
   getNextFloorUp,
   LIFT_BANK_ORDER,
@@ -206,11 +208,11 @@ function buildFloor(floor: FloorNumber): FloorDef {
     `Stairwell A (→ ${formatFloorCode(upFloor)} / ${formatFloorCode(downFloor)})`,
     `STAIR A • ${code}`,
     'stairwell',
-    [-7.1, 0, 0],
-    'z',
-    [0.85, 1.55, 0],
-    [-2.8, 1.55, 0],
-    { stairTargetFloor: upFloor, accent: '#f97316', width: 1.35, height: 2.35 },
+    [-10.5, 0, 1.8],
+    'x',
+    [0, 1.9, -2.5],
+    [0, 1.9, 4.2],
+    { stairTargetFloor: upFloor, accent: '#f97316', width: 1.65, height: 2.8 },
   );
 
   // Default template metadata
@@ -978,7 +980,7 @@ export function getDoorWorldCamera(floor: FloorNumber, door: DoorSpec, inside: b
   position: [number, number, number];
   target: [number, number, number];
 } {
-  const fy = floor < 0 ? floor * 3.6 : (floor - 1) * 3.6;
+  const fy = getFloorY(floor);
   const p = inside ? door.insideCameraPos : door.outsideCameraPos;
   const t = inside ? door.insideTarget : door.outsideTarget;
   return {
@@ -986,3 +988,4 @@ export function getDoorWorldCamera(floor: FloorNumber, door: DoorSpec, inside: b
     target: [t[0], fy + t[1], t[2]],
   };
 }
+export { FLOOR_HEIGHT };

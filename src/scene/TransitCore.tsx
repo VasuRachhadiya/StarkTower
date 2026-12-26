@@ -11,16 +11,12 @@ import {
   getNextFloorUp,
   LIFT_BANK_ORDER,
   LIFT_BANKS,
-  STAIRWELLS,
   TOWER_APEX_Y,
 } from '../data/towerGeometry';
 import { useTowerStore } from '../store/useTowerStore';
 import type { FloorNumber, LiftBankId } from '../types/tower';
 import { playSound } from '../utils/audio';
 import { getHazardStripeTexture, getSignageBannerTexture } from '../utils/textures';
-
-const MIN_Y = getFloorY(-3);
-const TOTAL_HEIGHT = TOWER_APEX_Y - MIN_Y;
 
 interface LiveCar {
   y: number;
@@ -30,16 +26,21 @@ interface LiveCar {
 }
 
 /**
- * Fully working, silky-smooth vertical transit core (ZERO setState spam per frame!):
- * - 5 workable lift banks with hollow walk-in cabins (floor, walls, ceiling light, handrail, sliding double doors)
- * - Smooth imperative animation via liveCarsRef + direct camera follow when riding
- * - Real 24-step climbable concrete Stairwell A flight on active floor (stringers, yellow handrails, landing, wall floor badge, Climb Up / Walk Down!)
+ * REAL, CRYSTAL-CLEAR, ARCHITECTURAL TRANSIT CORE (ZERO blur, ZERO transparent haze box!):
+ * 1. 5 spacious hollow walk-in elevator cabins (solid floor, crisp walls, LED ceiling, handrail, sliding twin doors)
+ *    - Exact locked eye-level camera inside cabin while riding (ZERO lerp wall clipping or blur!)
+ *    - Works cleanly with new interactive in-cab keypad (`LiftCabinOverlay.tsx`)!
+ * 2. Real full-flight architectural concrete Stairwell A on active floor:
+ *    - 12 solid interlocking lower risers/treads (y=0 → mid-landing y=2.3m)
+ *    - 12 solid interlocking upper risers/treads (mid-landing y=2.3m → next floor y=4.6m)
+ *    - Diagonal steel side stringers mathematically aligned along `atan2(rise, run)`
+ *    - Real vertical steel balusters connecting every 2nd step up to continuous diagonal handrails!
+ *    - Painted concrete walls, crisp FLOOR XX plaque, bright ceiling light, Climb Up / Walk Down controls!
  */
 export const TransitCore: React.FC = () => {
   const { camera } = useThree();
   const lockdown = useTowerStore((s) => s.lockdown);
   const activeFloor = useTowerStore((s) => s.activeFloor);
-  const cutawayAmount = useTowerStore((s) => s.cutawayAmount);
   const setLiftPanelOpen = useTowerStore((s) => s.setLiftPanelOpen);
   const setActiveFloor = useTowerStore((s) => s.setActiveFloor);
   const commandLift = useTowerStore((s) => s.commandLift);
@@ -48,18 +49,16 @@ export const TransitCore: React.FC = () => {
   const doorLRefs = useRef<Record<string, THREE.Mesh | null>>({});
   const doorRRefs = useRef<Record<string, THREE.Mesh | null>>({});
   const barGroupRef = useRef<THREE.Group>(null);
-  const stairTreadsRef = useRef<THREE.InstancedMesh>(null);
   const liveCarsRef = useRef<Record<string, LiveCar>>({});
   const lastSyncRef = useRef(0);
 
   const hazardTex = useMemo(() => getHazardStripeTexture(), []);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
   const floorSignTex = useMemo(
-    () => getSignageBannerTexture(`FLOOR ${formatFloorCode(activeFloor)}`, '#1f2937', '#f59e0b'),
+    () => getSignageBannerTexture(`STAIR A • ${formatFloorCode(activeFloor)}`, '#1e293b', '#f59e0b'),
     [activeFloor],
   );
 
-  // Initialize imperative live car map once from store
+  // Initialize imperative state map once
   useEffect(() => {
     const s = useTowerStore.getState();
     for (const bankId of LIFT_BANK_ORDER) {
@@ -77,41 +76,20 @@ export const TransitCore: React.FC = () => {
     }
   }, []);
 
-  // Build instanced treads across the 3 core shafts for global skyline/cutaway view
-  const treadsPerFloor = 8;
-  const totalTreads = 96 * treadsPerFloor * STAIRWELLS.length;
+  // Exact real stair geometry math: 12 steps per flight, half floor = 2.3 m rise, 3.6 m run
+  const halfRise = FLOOR_HEIGHT / 2; // 2.3 m
+  const steps = 12;
+  const stepRise = halfRise / steps; // ~0.1917 m (real building code riser!)
+  const stepRun = 0.3; // 30 cm tread depth (real building code run!)
+  const flightRun = steps * stepRun; // 3.6 m
+  const flightLen = Math.hypot(flightRun, halfRise); // ~4.27 m
+  const flightAngle = Math.atan2(halfRise, flightRun); // exact slope radians!
 
-  useEffect(() => {
-    const mesh = stairTreadsRef.current;
-    if (!mesh) return;
-    let idx = 0;
-    for (let f = -3; f <= 93; f++) {
-      if (f === 0) continue;
-      const fy = getFloorY(f);
-      for (const sw of STAIRWELLS) {
-        for (let s = 0; s < treadsPerFloor; s++) {
-          if (idx >= totalTreads) break;
-          const p = s / treadsPerFloor;
-          const y = fy + 0.16 + p * (FLOOR_HEIGHT - 0.16);
-          const xOff = p < 0.5 ? -0.35 : 0.35;
-          const zOff = (p < 0.5 ? p * 2 - 0.5 : (1 - p) * 2 - 0.5) * 1.4;
-          dummy.position.set(sw.x + xOff, y, sw.z + zOff);
-          dummy.rotation.set(0, 0, 0);
-          dummy.scale.set(0.68, 0.1, 0.34);
-          dummy.updateMatrix();
-          mesh.setMatrixAt(idx++, dummy.matrix);
-        }
-      }
-    }
-    mesh.count = idx;
-    mesh.instanceMatrix.needsUpdate = true;
-  }, [dummy, totalTreads]);
-
-  // Smooth 60fps imperative lift physics + camera follow (ZERO React re-render storm!)
+  // Smooth 60fps imperative lift physics + EXACT locked inside-cab camera (zero blur, zero lag-clip!)
   useFrame(({ clock }, delta) => {
     const state = useTowerStore.getState();
     const dt = Math.min(delta, 0.05);
-    const shouldSync = clock.elapsedTime - lastSyncRef.current > 0.18;
+    const shouldSync = clock.elapsedTime - lastSyncRef.current > 0.14;
     if (shouldSync) lastSyncRef.current = clock.elapsedTime;
 
     for (const bankId of LIFT_BANK_ORDER) {
@@ -131,29 +109,25 @@ export const TransitCore: React.FC = () => {
           liveCarsRef.current[key] = live;
         }
 
-        const isMovingToTarget = !state.lockdown && storeCar.targetFloor !== null;
-        if (isMovingToTarget && storeCar.targetFloor !== null) {
+        const isMoving = !state.lockdown && storeCar.targetFloor !== null;
+        if (isMoving && storeCar.targetFloor !== null) {
           const targetY = getFloorY(storeCar.targetFloor);
           const diff = targetY - live.y;
 
-          if (Math.abs(diff) > 0.08) {
-            // 1. Close doors completely before departing
-            if (live.doorOpen > 0.03) {
-              live.doorOpen = Math.max(0, live.doorOpen - dt * 3.8);
+          if (Math.abs(diff) > 0.06) {
+            if (live.doorOpen > 0.02) {
+              live.doorOpen = Math.max(0, live.doorOpen - dt * 4.2);
             } else {
-              // 2. Smooth ease-in/ease-out vertical glide
-              const speed = Math.min(bank.speedMetersPerSec, Math.max(6, Math.abs(diff) * 3.5));
+              const speed = Math.min(bank.speedMetersPerSec, Math.max(8, Math.abs(diff) * 3.8));
               live.y += Math.sign(diff) * Math.min(Math.abs(diff), speed * dt);
             }
             live.arrivedFlag = false;
           } else {
-            // 3. Dock cleanly at targetFloor & open doors!
             live.y = targetY;
-            live.doorOpen = Math.min(1, live.doorOpen + dt * 3.2);
+            live.doorOpen = Math.min(1, live.doorOpen + dt * 3.5);
             if (!live.arrivedFlag) {
               live.arrivedFlag = true;
               const destFloor = storeCar.targetFloor;
-              // Clear targetFloor cleanly so subsequent commands always fire!
               state.syncLiftCar(bankId, carIdx, {
                 currentFloorY: targetY,
                 currentFloor: destFloor,
@@ -167,58 +141,52 @@ export const TransitCore: React.FC = () => {
                 useTowerStore.setState({ activeFloor: destFloor });
                 state.pushAlert(
                   `ARRIVED • ${formatFloorCode(destFloor)}`,
-                  `${bank.name} doors open. Step out to explore!`,
+                  `${bank.name} doors open at ${formatFloorCode(destFloor)}.`,
                   'success',
                 );
-                state.stopRiding();
               }
             }
           }
         } else if (!state.lockdown) {
-          // Idle: keep doors open when parked at the currently viewed floor
+          // Keep doors open if parked at active floor or while riding stationary
+          const isRiderHere =
+            state.ridingLift?.bankId === bankId && state.ridingLift?.carIndex === carIdx;
           const atActive = Math.abs(live.y - getFloorY(state.activeFloor)) < 0.25;
-          live.doorOpen = THREE.MathUtils.lerp(live.doorOpen, atActive ? 0.96 : 0, dt * 3.5);
+          live.doorOpen = THREE.MathUtils.lerp(live.doorOpen, atActive || isRiderHere ? 1 : 0, dt * 3.6);
         } else {
-          // Lockdown: slam doors shut immediately
           live.doorOpen = Math.max(0, live.doorOpen - dt * 6);
         }
 
-        // Apply transforms directly to Three.js meshes
         const carObj = carRefs.current[key];
-        if (carObj) {
-          carObj.position.y = live.y;
-        }
-        const halfSlide = live.doorOpen * (bank.carWidth * 0.25);
+        if (carObj) carObj.position.y = live.y;
+
+        const slide = live.doorOpen * (bank.carWidth * 0.27);
         const dl = doorLRefs.current[key];
         const dr = doorRRefs.current[key];
-        if (dl) dl.position.x = -bank.carWidth * 0.24 - halfSlide;
-        if (dr) dr.position.x = bank.carWidth * 0.24 + halfSlide;
+        if (dl) dl.position.x = -bank.carWidth * 0.24 - slide;
+        if (dr) dr.position.x = bank.carWidth * 0.24 + slide;
 
         const floorNow = getFloorFromY(live.y);
-
-        // Throttled store sync (keeps HUD schematic moving smoothly with zero frame drops!)
-        if (shouldSync && (floorNow !== live.lastReportedFloor || isMovingToTarget)) {
+        if (shouldSync && (floorNow !== live.lastReportedFloor || isMoving)) {
           live.lastReportedFloor = floorNow;
           state.syncLiftCar(bankId, carIdx, {
             currentFloorY: live.y,
             currentFloor: floorNow,
             doorOpen: live.doorOpen,
-            moving: isMovingToTarget && Math.abs((storeCar.targetFloor !== null ? getFloorY(storeCar.targetFloor) : live.y) - live.y) > 0.1,
+            moving: isMoving && Math.abs((storeCar.targetFloor !== null ? getFloorY(storeCar.targetFloor) : live.y) - live.y) > 0.1,
           });
         }
 
-        // Smoothly carry camera when user rides inside this elevator (direct camera mutation — zero Zustand churn!)
+        // Exact locked eye-position INSIDE the cabin looking cleanly OUT the wide doors (ZERO clipping/blur!)
         if (state.ridingLift && state.ridingLift.bankId === bankId && state.ridingLift.carIndex === carIdx) {
           const cDef = bank.cars[carIdx];
-          const facingVec =
-            cDef.facing === 'east'
-              ? [1, 0]
-              : [0, cDef.facing];
-          // Stand cleanly INSIDE looking OUT through the sliding glass doors!
-          const eyeX = cDef.x - facingVec[0] * 0.45;
-          const eyeZ = cDef.z - facingVec[1] * 0.45;
-          camera.position.lerp(new THREE.Vector3(eyeX, live.y + 1.65, eyeZ), 0.22);
-          camera.lookAt(cDef.x + facingVec[0] * 8, live.y + 1.55, cDef.z + facingVec[1] * 8);
+          const dirX = cDef.facing === 'east' ? 1 : 0;
+          const dirZ = cDef.facing === 'east' ? 0 : cDef.facing;
+          // Stand near rear wall looking forward straight out through the doors onto the tower floors & Manhattan skyline!
+          const eyeX = cDef.x - dirX * (bank.carDepth * 0.28);
+          const eyeZ = cDef.z - dirZ * (bank.carDepth * 0.28);
+          camera.position.set(eyeX, live.y + 1.85, eyeZ);
+          camera.lookAt(cDef.x + dirX * 16, live.y + 1.65, cDef.z + dirZ * 16);
           if (state.activeFloor !== floorNow) {
             useTowerStore.setState({ activeFloor: floorNow });
           }
@@ -239,81 +207,134 @@ export const TransitCore: React.FC = () => {
   const activeY = getFloorY(activeFloor);
   const upFloor = getNextFloorUp(activeFloor);
   const downFloor = getNextFloorDown(activeFloor);
+  const shaftSpanMin = getFloorY(-3);
+  const shaftSpanH = TOWER_APEX_Y - shaftSpanMin;
 
   return (
     <group name="central-transit-core">
-      {/* Subtle Core Spine Guide Frame */}
-      <mesh position={[-0.6, MIN_Y + TOTAL_HEIGHT / 2, -0.4]}>
-        <boxGeometry args={[13.2, TOTAL_HEIGHT, 6.8]} />
-        <meshStandardMaterial
-          color="#1e293b"
-          transparent
-          opacity={cutawayAmount > 0.45 ? 0.08 : 0.22}
-          roughness={0.85}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Global Core Stairwell Treads (B3–F93) */}
-      <instancedMesh ref={stairTreadsRef} args={[undefined, undefined, totalTreads]}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#94a3b8" roughness={0.78} metalness={0.18} />
-      </instancedMesh>
-
-      {/* === HIGH-DETAIL CLIMBABLE CONCRETE STAIRWELL A ON ACTIVE FLOOR === */}
-      <group position={[-7.1, activeY, 0]} name="active-stairwell-detail">
-        {/* Pressurized concrete back & side enclosure walls */}
-        <mesh position={[-1.45, FLOOR_HEIGHT / 2, 0]}>
-          <boxGeometry args={[0.18, FLOOR_HEIGHT, 3.6]} />
-          <meshStandardMaterial color="#64748b" roughness={0.88} />
+      {/* === SOLID ARCHITECTURAL STAIRWELL A ON ACTIVE FLOOR (12+12 INTERLOCKING STEPS, STRINGERS, BALUSTERS, HANDRAILS!) === */}
+      <group position={[-10.5, activeY, -1.0]} name="realistic-stairwell">
+        {/* Concrete back & side walls enclosing the stairwell */}
+        <mesh position={[-2.05, FLOOR_HEIGHT / 2, 0]} receiveShadow>
+          <boxGeometry args={[0.22, FLOOR_HEIGHT, 6.2]} />
+          <meshStandardMaterial color="#64748b" roughness={0.86} />
         </mesh>
-        <mesh position={[0, FLOOR_HEIGHT / 2, -1.78]}>
-          <boxGeometry args={[2.9, FLOOR_HEIGHT, 0.16]} />
-          <meshStandardMaterial color="#475569" roughness={0.9} />
+        <mesh position={[0, FLOOR_HEIGHT / 2, -2.95]} receiveShadow>
+          <boxGeometry args={[4.1, FLOOR_HEIGHT, 0.22]} />
+          <meshStandardMaterial color="#475569" roughness={0.88} />
         </mesh>
-        {/* Crisp wall-painted floor number badge */}
-        <mesh position={[-1.34, 2.25, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[1.9, 0.52]} />
+        {/* Crisp wall-mounted Floor Signage Plaque */}
+        <mesh position={[-1.92, 2.75, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[2.8, 0.72]} />
           <meshStandardMaterial map={floorSignTex} />
         </mesh>
-        {/* Mid-level concrete landing slab */}
-        <mesh position={[-0.35, FLOOR_HEIGHT * 0.5, -1.2]}>
-          <boxGeometry args={[2.2, 0.18, 1.1]} />
-          <meshStandardMaterial color="#94a3b8" roughness={0.82} />
+
+        {/* Bottom concrete landing slab */}
+        <mesh position={[0, 0.08, 2.0]} receiveShadow>
+          <boxGeometry args={[3.8, 0.16, 1.8]} />
+          <meshStandardMaterial color="#94a3b8" roughness={0.8} />
         </mesh>
-        {/* Lower 8 crisp concrete steps (rising from y=0 to mid-landing y=1.8) */}
-        {Array.from({ length: 8 }, (_, i) => (
-          <mesh key={`lo-${i}`} position={[-0.85, (i + 0.5) * (FLOOR_HEIGHT * 0.5 / 8), 1.15 - i * 0.28]}>
-            <boxGeometry args={[0.92, 0.22, 0.3]} />
-            <meshStandardMaterial color="#cbd5e1" roughness={0.8} />
-          </mesh>
-        ))}
-        {/* Upper 8 crisp concrete steps (rising from mid-landing y=1.8 to next floor y=3.6) */}
-        {Array.from({ length: 8 }, (_, i) => (
-          <mesh key={`up-${i}`} position={[0.2, FLOOR_HEIGHT * 0.5 + (i + 0.5) * (FLOOR_HEIGHT * 0.5 / 8), -0.65 + i * 0.28]}>
-            <boxGeometry args={[0.92, 0.22, 0.3]} />
-            <meshStandardMaterial color="#cbd5e1" roughness={0.8} />
-          </mesh>
-        ))}
-        {/* Yellow steel safety handrails */}
-        <mesh position={[-0.32, 1.45, 0.15]} rotation={[0.68, 0, 0]}>
-          <boxGeometry args={[0.07, 0.07, 2.8]} />
-          <meshStandardMaterial color="#eab308" metalness={0.65} roughness={0.35} />
-        </mesh>
-        <mesh position={[0.72, 2.95, 0.3]} rotation={[-0.68, 0, 0]}>
-          <boxGeometry args={[0.07, 0.07, 2.7]} />
-          <meshStandardMaterial color="#eab308" metalness={0.65} roughness={0.35} />
-        </mesh>
-        {/* Warm bright stairwell ceiling strip */}
-        <mesh position={[-0.2, FLOOR_HEIGHT - 0.12, 0]}>
-          <boxGeometry args={[1.6, 0.08, 0.24]} />
-          <meshStandardMaterial color="#fef9c3" emissive="#fde68a" emissiveIntensity={1.2} />
+        {/* Full solid concrete mid-level landing at exact y = 2.3 m */}
+        <mesh position={[0, halfRise - 0.09, -2.05]} receiveShadow>
+          <boxGeometry args={[3.8, 0.18, 1.7]} />
+          <meshStandardMaterial color="#94a3b8" roughness={0.8} />
         </mesh>
 
-        {/* Interactive Clickable Climb Up / Walk Down Controls right on Stair Landing */}
-        <Html position={[0.3, 1.65, 1.85]} center distanceFactor={24}>
-          <div className="flex flex-col gap-1 bg-slate-950/90 border border-amber-400/70 rounded-lg p-1.5 shadow-lg">
-            <span className="text-[9px] font-display text-amber-300 text-center whitespace-nowrap">
+        {/* LOWER FLIGHT: 12 solid interlocking steps rising cleanly from y=0 -> y=2.3 m */}
+        <group position={[-0.9, 0, 1.8]}>
+          {/* Steel diagonal side stringers aligned along exact atan2 slope */}
+          {[-0.76, 0.76].map((sx) => (
+            <group key={`ls-${sx}`} position={[sx, 0, 0]}>
+              <mesh position={[0, halfRise / 2 - 0.08, -flightRun / 2]} rotation={[flightAngle, 0, 0]}>
+                <boxGeometry args={[0.1, 0.28, flightLen]} />
+                <meshStandardMaterial color="#1e293b" metalness={0.82} roughness={0.32} />
+              </mesh>
+              {/* Continuous steel handrail aligned identically to stair slope */}
+              <mesh position={[0, halfRise / 2 + 0.96, -flightRun / 2]} rotation={[flightAngle, 0, 0]}>
+                <boxGeometry args={[0.06, 0.06, flightLen]} />
+                <meshStandardMaterial color="#f59e0b" metalness={0.6} roughness={0.3} />
+              </mesh>
+            </group>
+          ))}
+          {Array.from({ length: steps }, (_, i) => {
+            const z = -(i + 0.5) * stepRun;
+            const yTop = (i + 1) * stepRise;
+            return (
+              <React.Fragment key={`l-${i}`}>
+                {/* Solid tread + closed riser block sitting down cleanly to previous step */}
+                <mesh position={[0, yTop - stepRise * 0.5, z]} receiveShadow>
+                  <boxGeometry args={[1.48, stepRise, stepRun + 0.02]} />
+                  <meshStandardMaterial color={i % 2 === 0 ? '#cbd5e1' : '#b8c4d0'} roughness={0.78} />
+                </mesh>
+                {/* Vertical balusters connecting every 2nd step up to handrail */}
+                {i % 2 === 0 && (
+                  <>
+                    <mesh position={[-0.76, yTop + 0.48, z]}>
+                      <cylinderGeometry args={[0.022, 0.022, 0.96, 6]} />
+                      <meshStandardMaterial color="#334155" metalness={0.8} />
+                    </mesh>
+                    <mesh position={[0.76, yTop + 0.48, z]}>
+                      <cylinderGeometry args={[0.022, 0.022, 0.96, 6]} />
+                      <meshStandardMaterial color="#334155" metalness={0.8} />
+                    </mesh>
+                  </>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </group>
+
+        {/* UPPER FLIGHT: 12 solid interlocking steps rising cleanly from mid-landing y=2.3 -> next floor y=4.6 m */}
+        <group position={[0.9, halfRise, -1.8]}>
+          {[-0.76, 0.76].map((sx) => (
+            <group key={`us-${sx}`} position={[sx, 0, 0]}>
+              <mesh position={[0, halfRise / 2 - 0.08, flightRun / 2]} rotation={[-flightAngle, 0, 0]}>
+                <boxGeometry args={[0.1, 0.28, flightLen]} />
+                <meshStandardMaterial color="#1e293b" metalness={0.82} roughness={0.32} />
+              </mesh>
+              <mesh position={[0, halfRise / 2 + 0.96, flightRun / 2]} rotation={[-flightAngle, 0, 0]}>
+                <boxGeometry args={[0.06, 0.06, flightLen]} />
+                <meshStandardMaterial color="#f59e0b" metalness={0.6} roughness={0.3} />
+              </mesh>
+            </group>
+          ))}
+          {Array.from({ length: steps }, (_, i) => {
+            const z = (i + 0.5) * stepRun;
+            const yTop = (i + 1) * stepRise;
+            return (
+              <React.Fragment key={`u-${i}`}>
+                <mesh position={[0, yTop - stepRise * 0.5, z]} receiveShadow>
+                  <boxGeometry args={[1.48, stepRise, stepRun + 0.02]} />
+                  <meshStandardMaterial color={i % 2 === 0 ? '#cbd5e1' : '#b8c4d0'} roughness={0.78} />
+                </mesh>
+                {i % 2 === 0 && (
+                  <>
+                    <mesh position={[-0.76, yTop + 0.48, z]}>
+                      <cylinderGeometry args={[0.022, 0.022, 0.96, 6]} />
+                      <meshStandardMaterial color="#334155" metalness={0.8} />
+                    </mesh>
+                    <mesh position={[0.76, yTop + 0.48, z]}>
+                      <cylinderGeometry args={[0.022, 0.022, 0.96, 6]} />
+                      <meshStandardMaterial color="#334155" metalness={0.8} />
+                    </mesh>
+                  </>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </group>
+
+        {/* Warm bright stairwell lighting */}
+        <mesh position={[0, FLOOR_HEIGHT - 0.14, 0]}>
+          <boxGeometry args={[2.2, 0.08, 0.3]} />
+          <meshStandardMaterial color="#fef9c3" emissive="#fde68a" emissiveIntensity={1.1} />
+        </mesh>
+        <pointLight position={[0, 3.6, 0]} color="#fff7e6" intensity={14} distance={14} />
+
+        {/* Interactive Climb Up / Walk Down Floor Controls on Landing */}
+        <Html position={[0, 2.55, 2.65]} center distanceFactor={28}>
+          <div className="flex flex-col gap-1 bg-slate-950/92 border border-amber-400/75 rounded-lg p-1.5 shadow-xl">
+            <span className="text-[10px] font-display text-amber-300 text-center whitespace-nowrap">
               STAIR A • {formatFloorCode(activeFloor)}
             </span>
             <div className="flex gap-1">
@@ -321,18 +342,18 @@ export const TransitCore: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveFloor(upFloor, true)}
-                  className="px-1.5 py-0.5 rounded bg-amber-500/25 hover:bg-amber-500/45 text-amber-100 text-[9px] font-semibold cursor-pointer whitespace-nowrap"
+                  className="px-2 py-0.5 rounded bg-amber-500/25 hover:bg-amber-500/50 text-amber-50 text-[10px] font-semibold cursor-pointer whitespace-nowrap"
                 >
-                  ▲ {formatFloorCode(upFloor)}
+                  ▲ Up {formatFloorCode(upFloor)}
                 </button>
               )}
               {activeFloor > -3 && (
                 <button
                   type="button"
                   onClick={() => setActiveFloor(downFloor, true)}
-                  className="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 text-[9px] font-semibold cursor-pointer whitespace-nowrap"
+                  className="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-50 text-[10px] font-semibold cursor-pointer whitespace-nowrap"
                 >
-                  ▼ {formatFloorCode(downFloor)}
+                  ▼ Down {formatFloorCode(downFloor)}
                 </button>
               )}
             </div>
@@ -340,7 +361,7 @@ export const TransitCore: React.FC = () => {
         </Html>
       </group>
 
-      {/* === ALL 5 HOLLOW WALK-IN ELEVATOR BANKS === */}
+      {/* === 5 SPACIOUS HOLLOW WALK-IN ELEVATOR BANKS (CRYSTAL SHARP, ZERO HAZE!) === */}
       {LIFT_BANK_ORDER.map((bankId: LiftBankId) => {
         const bank = LIFT_BANKS[bankId];
         const shaftMinY = getFloorY(bank.minFloor);
@@ -359,26 +380,22 @@ export const TransitCore: React.FC = () => {
 
               return (
                 <group key={key}>
-                  {/* Vertical Shaft Guide Rails */}
+                  {/* Clean crisp vertical steel guide rails only (no blurry shaft box!) */}
                   {[-1, 1].map((railSide) => (
                     <mesh
                       key={railSide}
                       position={[
-                        carDef.x + (carDef.facing === 'east' ? 0 : railSide * (cw / 2 + 0.1)),
+                        carDef.x + (carDef.facing === 'east' ? 0 : railSide * (cw / 2 + 0.14)),
                         shaftMinY + shaftH / 2,
-                        carDef.z + (carDef.facing === 'east' ? railSide * (cd / 2 + 0.1) : 0),
+                        carDef.z + (carDef.facing === 'east' ? railSide * (cd / 2 + 0.14) : 0),
                       ]}
                     >
-                      <boxGeometry args={[0.08, shaftH, 0.08]} />
-                      <meshStandardMaterial
-                        color={shaftColor}
-                        emissive={shaftColor}
-                        emissiveIntensity={lockdown ? 1.5 : 0.45}
-                      />
+                      <boxGeometry args={[0.1, shaftH, 0.1]} />
+                      <meshStandardMaterial color={shaftColor} emissive={shaftColor} emissiveIntensity={lockdown ? 1.5 : 0.4} />
                     </mesh>
                   ))}
 
-                  {/* Hollow Walk-In Elevator Cabin (bottom aligned cleanly to floor slab y!) */}
+                  {/* Hollow Walk-In Spacious Lift Cabin */}
                   <group
                     ref={(el) => {
                       carRefs.current[key] = el;
@@ -390,76 +407,73 @@ export const TransitCore: React.FC = () => {
                       setLiftPanelOpen(true);
                     }}
                   >
-                    {/* Floor Slab */}
-                    <mesh position={[0, 0.06, 0]}>
-                      <boxGeometry args={[cw, 0.12, cd]} />
-                      <meshStandardMaterial color={bank.freight ? '#475569' : '#334155'} roughness={0.6} metalness={0.5} />
+                    {/* Solid Floor Slab */}
+                    <mesh position={[0, 0.08, 0]}>
+                      <boxGeometry args={[cw, 0.16, cd]} />
+                      <meshStandardMaterial color={bank.freight ? '#475569' : '#d1d5db'} roughness={0.42} metalness={0.35} />
                     </mesh>
-                    {/* Ceiling Canopy + Warm Cabin Light */}
+                    {/* Solid Ceiling + Bright Warm Cabin Light */}
                     <mesh position={[0, ch, 0]}>
-                      <boxGeometry args={[cw, 0.14, cd]} />
-                      <meshStandardMaterial color="#1e293b" metalness={0.8} roughness={0.3} />
+                      <boxGeometry args={[cw, 0.18, cd]} />
+                      <meshStandardMaterial color="#1e293b" metalness={0.8} roughness={0.28} />
                     </mesh>
-                    <mesh position={[0, ch - 0.1, 0]}>
+                    <mesh position={[0, ch - 0.12, 0]}>
                       <boxGeometry args={[cw * 0.72, 0.06, cd * 0.72]} />
-                      <meshStandardMaterial color="#f8fafc" emissive={shaftColor} emissiveIntensity={1.1} />
+                      <meshStandardMaterial color="#ffffff" emissive="#e0f2fe" emissiveIntensity={0.95} />
                     </mesh>
                     {/* Back Wall */}
-                    <mesh position={[0, ch / 2, -cd / 2 + 0.05]}>
-                      <boxGeometry args={[cw, ch, 0.08]} />
-                      {bank.glass ? (
-                        <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.28} roughness={0.08} />
-                      ) : (
-                        <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.32} />
-                      )}
+                    <mesh position={[0, ch / 2, -cd / 2 + 0.06]}>
+                      <boxGeometry args={[cw, ch, 0.1]} />
+                      <meshStandardMaterial color={bank.glass ? '#334155' : '#1e293b'} metalness={0.78} roughness={0.3} />
                     </mesh>
-                    {/* Side Walls */}
+                    {/* Left & Right Side Walls */}
                     {[-1, 1].map((side) => (
-                      <mesh key={side} position={[side * (cw / 2 - 0.05), ch / 2, 0]}>
-                        <boxGeometry args={[0.08, ch, cd]} />
-                        {bank.glass ? (
-                          <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.28} roughness={0.08} />
-                        ) : (
-                          <meshStandardMaterial color="#273449" metalness={0.72} roughness={0.35} />
-                        )}
+                      <mesh key={side} position={[side * (cw / 2 - 0.06), ch / 2, 0]}>
+                        <boxGeometry args={[0.1, ch, cd]} />
+                        <meshStandardMaterial color="#2c3a4f" metalness={0.72} roughness={0.32} />
                       </mesh>
                     ))}
-                    {/* Stainless interior handrail */}
-                    <mesh position={[0, 1.0, -cd / 2 + 0.16]}>
-                      <boxGeometry args={[cw * 0.82, 0.05, 0.05]} />
-                      <meshStandardMaterial color="#e2e8f0" metalness={0.95} roughness={0.18} />
+                    {/* Stainless steel interior handrail */}
+                    <mesh position={[0, 1.05, -cd / 2 + 0.2]}>
+                      <boxGeometry args={[cw * 0.8, 0.06, 0.06]} />
+                      <meshStandardMaterial color="#f1f5f9" metalness={0.95} roughness={0.16} />
+                    </mesh>
+                    {/* Illuminated cabin header floor indicator */}
+                    <mesh position={[0, ch + 0.22, cd / 2 + 0.04]}>
+                      <boxGeometry args={[cw * 0.72, 0.22, 0.06]} />
+                      <meshStandardMaterial color={shaftColor} emissive={shaftColor} emissiveIntensity={1.1} />
                     </mesh>
 
                     {/* Freight Lift Cargo Detail */}
                     {bank.freight && (
                       <>
-                        <mesh position={[0, 0.25, cd / 2 + 0.04]}>
-                          <planeGeometry args={[cw * 0.92, 0.34]} />
+                        <mesh position={[0, 0.32, cd / 2 + 0.05]}>
+                          <planeGeometry args={[cw * 0.92, 0.42]} />
                           <meshStandardMaterial map={hazardTex} />
                         </mesh>
-                        <mesh position={[-0.7, 0.62, -0.5]}>
-                          <boxGeometry args={[0.92, 0.92, 0.92]} />
+                        <mesh position={[-1.0, 0.72, -0.7]}>
+                          <boxGeometry args={[1.15, 1.15, 1.15]} />
                           <meshStandardMaterial color="#b45309" roughness={0.68} />
                         </mesh>
-                        <mesh position={[0.65, 0.45, -0.5]}>
-                          <boxGeometry args={[0.88, 0.65, 1.0]} />
+                        <mesh position={[0.95, 0.56, -0.7]}>
+                          <boxGeometry args={[1.05, 0.85, 1.2]} />
                           <meshStandardMaterial color="#475569" metalness={0.75} roughness={0.35} />
                         </mesh>
                       </>
                     )}
 
-                    {/* Twin Sliding Doors (front +Z in local car frame) */}
+                    {/* Wide Twin Sliding Doors (front +Z) — clear crisp metallic/glass leaves */}
                     <mesh
                       ref={(el) => {
                         doorLRefs.current[key] = el;
                       }}
                       position={[-cw * 0.24, ch / 2, cd / 2 + 0.02]}
                     >
-                      <boxGeometry args={[cw * 0.47, ch - 0.12, 0.05]} />
+                      <boxGeometry args={[cw * 0.47, ch - 0.16, 0.06]} />
                       <meshStandardMaterial
-                        color={bank.glass ? '#7dd3fc' : bank.freight ? '#475569' : '#3b495e'}
+                        color={bank.glass ? '#38bdf8' : bank.freight ? '#475569' : '#3e4e65'}
                         transparent={bank.glass}
-                        opacity={bank.glass ? 0.45 : 1}
+                        opacity={bank.glass ? 0.35 : 1}
                         metalness={0.85}
                         roughness={0.22}
                       />
@@ -470,20 +484,14 @@ export const TransitCore: React.FC = () => {
                       }}
                       position={[cw * 0.24, ch / 2, cd / 2 + 0.02]}
                     >
-                      <boxGeometry args={[cw * 0.47, ch - 0.12, 0.05]} />
+                      <boxGeometry args={[cw * 0.47, ch - 0.16, 0.06]} />
                       <meshStandardMaterial
-                        color={bank.glass ? '#7dd3fc' : bank.freight ? '#475569' : '#3b495e'}
+                        color={bank.glass ? '#38bdf8' : bank.freight ? '#475569' : '#3e4e65'}
                         transparent={bank.glass}
-                        opacity={bank.glass ? 0.45 : 1}
+                        opacity={bank.glass ? 0.35 : 1}
                         metalness={0.85}
                         roughness={0.22}
                       />
-                    </mesh>
-
-                    {/* Active header badge on lift frame */}
-                    <mesh position={[0, ch + 0.2, cd / 2 + 0.04]}>
-                      <boxGeometry args={[cw * 0.68, 0.18, 0.06]} />
-                      <meshStandardMaterial color={shaftColor} emissive={shaftColor} emissiveIntensity={1.1} />
                     </mesh>
                   </group>
                 </group>
@@ -493,8 +501,8 @@ export const TransitCore: React.FC = () => {
         );
       })}
 
-      {/* Quick Call Lift button right on the active floor lobby wall */}
-      <Html position={[0.4, activeY + 2.35, 3.85]} center distanceFactor={28}>
+      {/* Quick Call Lift button beside central lift bank */}
+      <Html position={[0.4, activeY + 2.95, 4.9]} center distanceFactor={34}>
         <button
           type="button"
           onClick={() => {
@@ -506,18 +514,18 @@ export const TransitCore: React.FC = () => {
               false,
             );
           }}
-          className="px-2 py-1 rounded bg-slate-950/90 hover:bg-cyan-900/90 border border-cyan-400/70 text-[10px] font-display text-cyan-200 whitespace-nowrap cursor-pointer shadow-lg"
+          className="px-2.5 py-1 rounded bg-slate-950/92 hover:bg-cyan-900/90 border border-cyan-400/75 text-[10px] font-display text-cyan-200 whitespace-nowrap cursor-pointer shadow-xl"
         >
-          ▲▼ CALL LIFT ({formatFloorCode(activeFloor)})
+          ▲▼ CALL / RIDE LIFT ({formatFloorCode(activeFloor)})
         </button>
       </Html>
 
       {/* Emergency Lockdown Red Security Bars */}
       {lockdown && (
-        <group ref={barGroupRef} position={[-0.6, activeY + 1.8, 3.6]}>
-          {[-6.5, -3.8, -1.1, 1.6, 4.3, 6.8].map((bx, i) => (
+        <group ref={barGroupRef} position={[0, activeY + 2.1, 4.5]}>
+          {[-7.5, -4.5, -1.5, 1.5, 4.5, 7.5].map((bx, i) => (
             <mesh key={i} position={[bx, 0, 0]}>
-              <boxGeometry args={[0.18, 3.2, 0.18]} />
+              <boxGeometry args={[0.2, 3.8, 0.2]} />
               <meshStandardMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={1.8} />
             </mesh>
           ))}

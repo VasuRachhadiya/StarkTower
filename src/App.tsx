@@ -4,6 +4,7 @@ import { LegalPageView } from './compliance/LegalPages';
 import { isLegalRoute } from './compliance/legalRoutes';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { JarvisHUD } from './components/JarvisHUD';
+import { LiftCabinOverlay } from './components/LiftCabinOverlay';
 import { StarkTowerScene } from './scene/StarkTowerScene';
 
 export const App: React.FC = () => {
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
       <main className="relative w-screen h-screen overflow-hidden bg-[#020617]">
         <StarkTowerScene />
         <JarvisHUD />
+        <LiftCabinOverlay />
         <ConsentBanner />
         <PrivacySettingsModal />
       </main>

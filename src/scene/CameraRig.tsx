@@ -128,8 +128,8 @@ export const CameraRig: React.FC = () => {
       enableZoom
       zoomSpeed={1.2}
       panSpeed={1.15}
-      minDistance={1.8}
-      maxDistance={640}
+      minDistance={1.2}
+      maxDistance={920}
       minPolarAngle={0.14}
       maxPolarAngle={maxPolar}
       mouseButtons={{
