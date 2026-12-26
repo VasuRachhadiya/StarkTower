@@ -23,7 +23,7 @@ const TOTAL_HEIGHT = TOWER_APEX_Y - MIN_Y;
  * - All 5 animated lift banks moving smoothly inside visible shafts with opening/closing double doors
  * - Oversized Freight & Luggage Lift with hazard stripes & cargo crates
  * - Transparent Glass Tactical Security Lift gliding visibly along the east atrium face
- * - V.E.R.A. Emergency Lockdown red security bars & pulsing beacons
+ * - J.A.R.V.I.S. Emergency Lockdown red security bars & pulsing beacons
  * - 3 fire-rated concrete core stairwells with ~1,800 instanced stair treads
  */
 export const TransitCore: React.FC = () => {

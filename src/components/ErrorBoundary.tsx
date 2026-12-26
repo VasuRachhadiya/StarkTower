@@ -19,7 +19,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
         <div className="w-screen h-screen bg-slate-950 text-cyan-100 flex flex-col items-center justify-center p-6 text-center">
           <AlertTriangle className="w-12 h-12 text-amber-400 mb-4" />
           <h1 className="font-display text-xl tracking-widest text-cyan-300 mb-2">
-            V.E.R.A. RENDER SUBSYSTEM FAULT
+            J.A.R.V.I.S. RENDER SUBSYSTEM FAULT
           </h1>
           <p className="text-slate-300 max-w-md mb-6 text-sm">{this.state.message}</p>
           <button

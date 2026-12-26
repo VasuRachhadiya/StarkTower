@@ -266,7 +266,7 @@ export const LegalPageView: React.FC<{ route: LegalRoutePath }> = ({ route }) =>
             <section className="space-y-2">
               <h2 className="text-lg font-semibold text-cyan-100">3. No AI Data Sharing &amp; Scripted UI Notice</h2>
               <p>
-                The in-scene status assistant (<strong>V.E.R.A.</strong>) displays pre-written static notifications
+                The in-scene status assistant (<strong>J.A.R.V.I.S.</strong>) displays pre-written static notifications
                 inside your browser only. No user prompt or personal data is sent to any external AI provider.
               </p>
             </section>
@@ -309,13 +309,12 @@ export const LegalPageView: React.FC<{ route: LegalRoutePath }> = ({ route }) =>
               <strong>{COMPLIANCE_CONFIG.legalEntityName}</strong>
             </p>
             <section className="space-y-2">
-              <h2 className="text-lg font-semibold text-cyan-100">1. Original Fictional Concept &amp; Non-Affiliation</h2>
+              <h2 className="text-lg font-semibold text-cyan-100">1. Personal Non-Commercial Fan Project</h2>
               <p>
-                {COMPLIANCE_CONFIG.appName}, Velta Dynamics, Horizon Spire, V.E.R.A., and all procedural 3D models,
-                scripts, textures, character names, and room layouts in this application are{' '}
-                <strong>original fictional works</strong> created independently. This project is{' '}
-                <strong>not affiliated with, endorsed by, or licensed from</strong> any motion-picture studio, comic
-                publisher, automobile brand, or landmark owner.
+                {COMPLIANCE_CONFIG.appName} is a <strong>personal, non-commercial architectural 3D project</strong>{' '}
+                built for exploration and portfolio demonstration. Fictional names and logos inspired by popular media
+                remain the property of their respective owners. This project is not sold, monetized, or globally
+                published for commercial use.
               </p>
             </section>
             <section className="space-y-2">

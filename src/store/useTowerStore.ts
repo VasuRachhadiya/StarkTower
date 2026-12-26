@@ -57,6 +57,7 @@ interface RidingState {
 interface TowerStore {
   activeFloor: FloorNumber;
   cameraMode: CameraMode;
+  panMode: boolean; // OneSoftwareOffice-style drag-to-move (left/right/up/down) toggle
   timeOfDay: TimeOfDay;
   signageMode: SignageMode;
   lockdown: boolean;
@@ -90,6 +91,7 @@ interface TowerStore {
   dismissAlert: (id: number) => void;
   setActiveFloor: (floor: FloorNumber, focusCamera?: boolean) => void;
   setCameraMode: (mode: CameraMode) => void;
+  setPanMode: (v: boolean) => void;
   setTimeOfDay: (tod: TimeOfDay) => void;
   toggleSignageMode: () => void;
   toggleLockdown: () => void;
@@ -115,8 +117,9 @@ interface TowerStore {
 export const useTowerStore = create<TowerStore>((set, get) => ({
   activeFloor: 80,
   cameraMode: 'orbit',
+  panMode: false,
   timeOfDay: 'sunset',
-  signageMode: 'VELTA',
+  signageMode: 'STARK',
   lockdown: false,
   coulsonOverride: false,
   cutawayAmount: 0.15,
@@ -146,8 +149,8 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
   alerts: [
     {
       id: alertSeq++,
-      title: 'V.E.R.A. SYSTEM ONLINE',
-      message: 'All 93 floors + 3 sub-levels ready. Click any door to enter, click again to exit.',
+      title: 'J.A.R.V.I.S. ONLINE',
+      message: 'Welcome back, sir. All 93 floors + 3 sub-levels ready. Use Move/Orbit toggle to drag in any direction, and click any door to enter.',
       tone: 'info',
       timestamp: Date.now(),
     },
@@ -203,15 +206,17 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
     }
   },
 
+  setPanMode: (panMode) => set({ panMode }),
+
   setTimeOfDay: (timeOfDay) => set({ timeOfDay }),
 
   toggleSignageMode: () => {
-    const next: SignageMode = get().signageMode === 'VELTA' ? 'HORIZON' : 'VELTA';
+    const next: SignageMode = get().signageMode === 'STARK' ? 'AVENGERS' : 'STARK';
     set({ signageMode: next });
     if (get().audioEnabled) playSound('chime');
     get().pushAlert(
       'EXTERIOR SIGNAGE UPDATED',
-      next === 'HORIZON' ? 'Horizon hexagonal "H" crest illuminated on upper crown.' : 'Classic V E L T A lettering restored.',
+      next === 'AVENGERS' ? 'Avengers "A" emblem illuminated on upper crown.' : 'Classic S T A R K lettering restored.',
       'success',
     );
   },
@@ -245,10 +250,10 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
     set({ coulsonOverride: next });
     if (get().audioEnabled) playSound('chime');
     get().pushAlert(
-      next ? 'DIRECTOR OVERRIDE ACTIVE' : 'OVERRIDE CLEARED',
+      next ? 'AGENT COULSON OVERRIDE' : 'OVERRIDE CLEARED',
       next
         ? 'Express Penthouse Lift unlocked for direct access bypassing Floors 2–78.'
-        : 'Standard express lift security protocol resumed.',
+        : 'Standard Stark/Avengers express security resumed.',
       next ? 'warning' : 'info',
     );
   },
@@ -264,8 +269,8 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
     set({ quinjetHovering: next });
     if (get().audioEnabled) playSound('whoosh');
     get().pushAlert(
-      next ? 'VTOL CRAFT HOVER ACTIVE' : 'VTOL CRAFT DOCKED',
-      next ? 'Landing pad thrusters spooling — VTOL craft hovering above Floor 80.' : 'VTOL craft secured on Floor 80 cantilevered pad.',
+      next ? 'QUINJET VTOL ACTIVE' : 'QUINJET DOCKED',
+      next ? 'Landing pad thrusters spooling — Quinjet hovering above Floor 80.' : 'Quinjet secured on Floor 80 cantilevered pad.',
       'info',
     );
   },
@@ -340,7 +345,7 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
 
     if (nextOpen && door.restricted && !state.coulsonOverride) {
       get().pushAlert(
-        `V.E.R.A. • ${door.label}`,
+        `J.A.R.V.I.S. • ${door.label}`,
         `Biometric clearance verified. Entering ${door.roomName}. Click the door again to step outside.`,
         'success',
       );
@@ -379,7 +384,7 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
       if (state.audioEnabled) playSound('alarm');
       get().pushAlert(
         'LOCKDOWN ACTIVE',
-        'All elevators are sealed under V.E.R.A. Emergency Lockdown. Disengage Lockdown to resume.',
+        'All elevators are sealed under J.A.R.V.I.S. Emergency Lockdown. Disengage Lockdown to resume.',
         'danger',
       );
       return false;

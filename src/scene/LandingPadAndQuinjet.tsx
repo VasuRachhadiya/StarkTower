@@ -9,8 +9,8 @@ interface Props {
 }
 
 /**
- * Floor 80 Cantilevered Landing Pad, animated Exo-Suit Gantry Walkway,
- * aviation guide lights, and sleek parked/hovering VTOL Interceptor.
+ * Floor 80 Cantilevered Landing Pad, animated Armor-Removal Walkway,
+ * aviation guide lights, recessed hangar bay doors, and sleek parked/hovering Quinjet.
  */
 export const LandingPadAndQuinjet: React.FC<Props> = ({ night }) => {
   const quinjetHovering = useTowerStore((s) => s.quinjetHovering);

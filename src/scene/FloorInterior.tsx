@@ -46,9 +46,9 @@ export const FloorInterior: React.FC<FloorInteriorProps> = ({ floor, isPrimaryAc
 
   return (
     <group position={[0, fy, 0]} name={`floor-interior-${floor.code}`}>
-      {/* Floor Slab Top Finish */}
-      <mesh position={[fp.offsetX, 0.01, fp.offsetZ]} receiveShadow>
-        <boxGeometry args={[fp.width - 0.5, 0.08, fp.depth - 0.5]} />
+      {/* Floor Slab Top Finish (offset slightly above slab/plaza for zero Z-fighting) */}
+      <mesh position={[fp.offsetX, floor.floor === 1 ? 0.14 : 0.05, fp.offsetZ]} receiveShadow>
+        <boxGeometry args={[fp.width - 0.6, 0.1, fp.depth - 0.6]} />
         <meshStandardMaterial color={floor.floorColor} roughness={0.62} metalness={0.22} />
       </mesh>
 
@@ -82,7 +82,7 @@ export const FloorInterior: React.FC<FloorInteriorProps> = ({ floor, isPrimaryAc
         <InteractiveDoor key={door.id} door={door} />
       ))}
 
-      {/* Animated Floor-Specific NPCs & Resident Characters */}
+      {/* Animated Floor-Specific NPCs & Avengers Heroes */}
       <LivingNPCs npcs={floor.npcs} />
 
       {/* Subtle Floating Floor Header Tag on Primary Active Floor */}

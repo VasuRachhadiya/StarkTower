@@ -1,5 +1,5 @@
 """
-Velta Tower Exterior Shell Procedural Generator (Blender Python / bpy)
+StarkTower Exterior Shell Procedural Generator (Blender Python / bpy)
 Builds the 93-story asymmetrical glass-and-titanium skyscraper, stepped setbacks,
 exoskeleton ribs, and cantilevered Floor 80 landing pad, then exports Draco .glb.
 
@@ -81,9 +81,9 @@ def add_box(name, size, location, mat, rotation=(0.0, 0.0, 0.0)):
 
 
 def build_tower_shell():
-    glass_mat = make_material("VeltaCurtainGlass", (0.09, 0.25, 0.42), metallic=0.72, roughness=0.08, alpha=0.45)
+    glass_mat = make_material("StarkCurtainGlass", (0.09, 0.25, 0.42), metallic=0.72, roughness=0.08, alpha=0.45)
     titanium_mat = make_material("BrushedTitanium", (0.14, 0.17, 0.22), metallic=0.88, roughness=0.28)
-    cyan_mat = make_material("VeltaCyanTrim", (0.15, 0.78, 1.0), metallic=0.2, roughness=0.2, emission=(0.18, 0.82, 1.0), emission_strength=4.0)
+    cyan_mat = make_material("StarkCyanTrim", (0.15, 0.78, 1.0), metallic=0.2, roughness=0.2, emission=(0.18, 0.82, 1.0), emission_strength=4.0)
 
     # Note: Blender uses Z-up; glTF exporter automatically converts to Y-up.
     for floor_num in range(1, TOTAL_FLOORS + 1):
@@ -150,7 +150,7 @@ def main():
     args = parse_args()
     clear_scene()
     build_tower_shell()
-    export_glb(args.output, "velta_tower_shell.glb")
+    export_glb(args.output, "stark_tower_shell.glb")
 
 
 if __name__ == "__main__":

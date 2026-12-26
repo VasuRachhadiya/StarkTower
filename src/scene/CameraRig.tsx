@@ -6,16 +6,18 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { useTowerStore } from '../store/useTowerStore';
 
 /**
- * Unified Camera Rig matching & elevating OneSoftwareOffice:
- * - Smooth 360° OrbitControls (left-drag rotate, right-drag / shift-drag pan, wheel logarithmic zoom)
- * - Smooth fly-to transitions for floor jumps, exterior hero shot, and door enter/exit clicks
- * - Toggleable WASD / Arrow Keys Walk-Through mode across any room or floor
+ * Exact OneSoftwareOffice smooth camera movement feel adapted for a 93-floor skyscraper:
+ * - Toggleable `panMode`: when ON, left-drag moves freely right/left/up/down in ANY direction!
+ * - When `panMode` is OFF: left-drag smoothly orbits 360°, right-drag (or Shift+drag) pans freely!
+ * - Damping 0.08, smooth logarithmic scroll zoom, stops accidental underground flipping unless on basement floors.
  */
 export const CameraRig: React.FC = () => {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const cameraRequest = useTowerStore((s) => s.cameraRequest);
   const cameraMode = useTowerStore((s) => s.cameraMode);
+  const panMode = useTowerStore((s) => s.panMode);
+  const activeFloor = useTowerStore((s) => s.activeFloor);
 
   const desiredPos = useRef(new THREE.Vector3(...cameraRequest.position));
   const desiredTarget = useRef(new THREE.Vector3(...cameraRequest.target));
@@ -58,29 +60,27 @@ export const CameraRig: React.FC = () => {
     if (!controls) return;
     const dt = Math.min(delta, 0.08);
 
-    // Smooth camera fly-to (door open/enter, door close/exit, floor switch)
     if (transitioning.current) {
-      const t = Math.min(1, dt * 4.8);
+      const t = Math.min(1, dt * 4.5);
       camera.position.lerp(desiredPos.current, t);
       controls.target.lerp(desiredTarget.current, t);
       controls.update();
       if (
-        camera.position.distanceTo(desiredPos.current) < 0.1 &&
-        controls.target.distanceTo(desiredTarget.current) < 0.1
+        camera.position.distanceTo(desiredPos.current) < 0.08 &&
+        controls.target.distanceTo(desiredTarget.current) < 0.08
       ) {
         transitioning.current = false;
       }
       return;
     }
 
-    // Keyboard WASD / Arrow panning & Walk-Through navigation
     const k = keys.current;
     const moveZ = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
     const moveX = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0);
     const moveY = (k.KeyE ? 1 : 0) - (k.KeyQ ? 1 : 0);
 
     if (moveX !== 0 || moveZ !== 0 || moveY !== 0) {
-      const speed = cameraMode === 'walk' ? 9.5 : 42.0;
+      const speed = cameraMode === 'walk' ? 10.5 : 46.0;
       camera.getWorldDirection(forwardVec.current);
       forwardVec.current.y = 0;
       forwardVec.current.normalize();
@@ -88,7 +88,7 @@ export const CameraRig: React.FC = () => {
 
       const dx = (forwardVec.current.x * moveZ + rightVec.current.x * moveX) * speed * dt;
       const dz = (forwardVec.current.z * moveZ + rightVec.current.z * moveX) * speed * dt;
-      const dy = moveY * speed * 0.65 * dt;
+      const dy = moveY * speed * 0.72 * dt;
 
       camera.position.x += dx;
       camera.position.z += dz;
@@ -100,6 +100,9 @@ export const CameraRig: React.FC = () => {
     }
   });
 
+  // Match OneSoftwareOffice exact feel: prevent flipping underground unless inspecting basement B3–B1
+  const maxPolar = activeFloor < 1 ? Math.PI * 0.88 : Math.PI * 0.488;
+
   return (
     <OrbitControls
       ref={controlsRef}
@@ -109,18 +112,19 @@ export const CameraRig: React.FC = () => {
       enablePan
       screenSpacePanning
       enableZoom
-      zoomSpeed={1.25}
-      minDistance={1.5}
+      zoomSpeed={1.2}
+      panSpeed={1.15}
+      minDistance={1.8}
       maxDistance={640}
-      minPolarAngle={0.08}
-      maxPolarAngle={Math.PI * 0.9}
+      minPolarAngle={0.14}
+      maxPolarAngle={maxPolar}
       mouseButtons={{
-        LEFT: THREE.MOUSE.ROTATE,
+        LEFT: panMode ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
         MIDDLE: THREE.MOUSE.DOLLY,
         RIGHT: THREE.MOUSE.PAN,
       }}
       touches={{
-        ONE: THREE.TOUCH.ROTATE,
+        ONE: panMode ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE,
         TWO: THREE.TOUCH.DOLLY_PAN,
       }}
       onStart={() => {

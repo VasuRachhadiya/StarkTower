@@ -54,7 +54,7 @@ export interface FloorFootprint {
   chamfer: number;
 }
 
-/** Iconic Velta Tower massing & stepped asymmetrical setbacks. */
+/** Iconic Stark Tower / MetLife 200 Park Ave octagonal massing & sweeping asymmetrical crown. */
 export function getFloorFootprint(floor: FloorNumber): FloorFootprint {
   if (floor < 0) {
     return { width: 56, depth: 44, offsetX: 0, offsetZ: 0, chamfer: 0.8 };
@@ -166,7 +166,7 @@ export const LIFT_BANKS: Record<LiftBankId, LiftBankDef> = {
     id: 'express',
     name: 'Private Express Penthouse Lift',
     shortLabel: 'EXPRESS 79–93',
-    description: 'Nonstop private shaft: Hidden Rear Garage (F01) ↔ Workshop (F79) & Team Residences.',
+    description: 'Nonstop private shaft: Hidden Rear Garage (F01) ↔ Workshop (F79) & Avengers Quarters.',
     color: '#f59e0b',
     minFloor: 1,
     maxFloor: 93,
@@ -227,7 +227,7 @@ export function getZoneLabel(zone: string): string {
     executive: 'Executive Wing (F76–F78)',
     workshop: 'Private Workshop (F79)',
     penthouse: 'Penthouse & Pad (F80–F81)',
-    avengers: 'Resident Suites & Labs (F82–F92)',
+    avengers: 'Avengers Living & Labs (F82–F92)',
     apex: 'Spire Apex & AI Core (F93)',
   };
   return labels[zone] ?? zone;

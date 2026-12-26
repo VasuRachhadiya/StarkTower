@@ -98,8 +98,8 @@ const NpcFigure: React.FC<{ npc: NpcSpec; index: number }> = ({ npc, index }) =>
         <sphereGeometry args={[0.18, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.58]} />
         <meshStandardMaterial color={npc.hairColor} roughness={0.85} />
       </mesh>
-      {/* Glowing chest core badge on Founder Marcus Vance */}
-      {npc.heroTag === 'marcus' && (
+      {/* Glowing Arc Reactor badge on Tony Stark! */}
+      {npc.heroTag === 'tony' && (
         <mesh position={[0, 1.15, 0.13]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.055, 0.055, 0.02, 10]} />
           <meshStandardMaterial color="#e0faff" emissive="#00e5ff" emissiveIntensity={3.5} toneMapped={false} />

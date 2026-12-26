@@ -5,6 +5,7 @@ import {
   DoorOpen,
   Eye,
   Footprints,
+  Hand,
   Layers,
   Moon,
   Plane,
@@ -44,6 +45,7 @@ const ZONE_FILTERS: Array<{ id: 'all' | ZoneId; label: string }> = [
 export const JarvisHUD: React.FC = () => {
   const activeFloor = useTowerStore((s) => s.activeFloor);
   const cameraMode = useTowerStore((s) => s.cameraMode);
+  const panMode = useTowerStore((s) => s.panMode);
   const timeOfDay = useTowerStore((s) => s.timeOfDay);
   const signageMode = useTowerStore((s) => s.signageMode);
   const lockdown = useTowerStore((s) => s.lockdown);
@@ -60,6 +62,7 @@ export const JarvisHUD: React.FC = () => {
 
   const setActiveFloor = useTowerStore((s) => s.setActiveFloor);
   const setCameraMode = useTowerStore((s) => s.setCameraMode);
+  const setPanMode = useTowerStore((s) => s.setPanMode);
   const setTimeOfDay = useTowerStore((s) => s.setTimeOfDay);
   const toggleSignageMode = useTowerStore((s) => s.toggleSignageMode);
   const toggleLockdown = useTowerStore((s) => s.toggleLockdown);
@@ -168,6 +171,17 @@ export const JarvisHUD: React.FC = () => {
           >
             <Footprints className="w-3.5 h-3.5" aria-hidden="true" /> Walk Floor
           </button>
+          <button
+            type="button"
+            onClick={() => setPanMode(!panMode)}
+            aria-pressed={panMode}
+            title="Toggle left-drag between Orbit 360° and Free Move/Pan (just like OneSoftwareOffice)"
+            className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer ${
+              panMode ? 'bg-amber-500/35 text-amber-50 border border-amber-400/60' : 'text-cyan-100 hover:bg-cyan-500/15'
+            }`}
+          >
+            <Hand className="w-3.5 h-3.5" aria-hidden="true" /> {panMode ? 'Move' : 'Pan'}
+          </button>
           <div className="w-px h-5 bg-cyan-500/25 mx-0.5" aria-hidden="true" />
           <button
             type="button"
@@ -190,13 +204,13 @@ export const JarvisHUD: React.FC = () => {
             className="px-2 py-1.5 rounded-lg text-cyan-100 hover:bg-cyan-500/15 font-display text-[10px] tracking-wider cursor-pointer"
             aria-label={`Toggle crown signage, currently ${signageMode}`}
           >
-            {signageMode === 'VELTA' ? 'VELTA' : 'HORIZON H'}
+            {signageMode === 'STARK' ? 'STARK' : 'AVENGERS A'}
           </button>
           <button
             type="button"
             onClick={toggleQuinjetHover}
             aria-pressed={quinjetHovering}
-            aria-label={quinjetHovering ? 'Dock VTOL craft on landing pad' : 'Hover VTOL craft above landing pad'}
+            aria-label={quinjetHovering ? 'Dock Quinjet on landing pad' : 'Hover Quinjet above landing pad'}
             className={`px-2 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer ${
               quinjetHovering ? 'bg-sky-500/30 text-white' : 'text-cyan-100 hover:bg-cyan-500/15'
             }`}
@@ -367,7 +381,7 @@ export const JarvisHUD: React.FC = () => {
       {/* RIGHT COLLAPSIBLE LIVE LIFT SCHEMATIC */}
       {liftPanelOpen && <LiftSchematicPanel />}
 
-      {/* V.E.R.A. ALERT TOASTS */}
+      {/* J.A.R.V.I.S. ALERT TOASTS */}
       <div className="fixed bottom-14 right-3 z-40 flex flex-col gap-1.5 max-w-sm pointer-events-none" aria-live="polite">
         {alerts.map((a) => (
           <div

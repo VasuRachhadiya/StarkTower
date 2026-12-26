@@ -5,16 +5,16 @@ import type { FloorDef } from '../../types/tower';
 import { getCodeScreenTexture } from '../../utils/textures';
 
 const ARMOR_COLORS: Array<{ body: string; accent: string }> = [
-  { body: '#64748b', accent: '#94a3b8' }, // Unit I Prototype
-  { body: '#cbd5e1', accent: '#e2e8f0' }, // Unit II Alloy
-  { body: '#0284c7', accent: '#38bdf8' }, // Unit III Aero
-  { body: '#0f766e', accent: '#2dd4bf' }, // Unit IV Recon
-  { body: '#1e3a8a', accent: '#cbd5e1' }, // Unit V Modular
-  { body: '#374151', accent: '#f59e0b' }, // Unit VI Heavy
-  { body: '#334155', accent: '#e2e8f0' }, // Unit VII Tactical
+  { body: '#64748b', accent: '#94a3b8' }, // Mark I
+  { body: '#cbd5e1', accent: '#e2e8f0' }, // Mark II
+  { body: '#b91c1c', accent: '#f59e0b' }, // Mark III
+  { body: '#991b1b', accent: '#fbbf24' }, // Mark IV
+  { body: '#dc2626', accent: '#cbd5e1' }, // Mark V Suitcase
+  { body: '#7f1d1d', accent: '#eab308' }, // Mark VI
+  { body: '#334155', accent: '#e2e8f0' }, // War Machine / XLII
 ];
 
-/** Articulated Robo-Arm A1 / A2 hydraulic workshop arm */
+/** Articulated Dum-E / U robotic workshop arm */
 const DumeRobot: React.FC<{ position: [number, number, number]; phase: number }> = ({ position, phase }) => {
   const armRef = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
@@ -59,7 +59,7 @@ export const ExecutiveInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
   if (floor.archetype === 'workshop_armor') {
     return (
       <group>
-        {/* Glowing Exo-Suit Alcoves (Units I–VII) */}
+        {/* Glowing Hall of Armor Alcoves (Mark I–XLII inspired!) */}
         <group position={[-10.2, 0, 8.8]}>
           {ARMOR_COLORS.map((armor, idx) => {
             const x = (idx - 3) * 1.48;
@@ -90,7 +90,7 @@ export const ExecutiveInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
                     <meshStandardMaterial color={armor.body} metalness={0.9} roughness={0.22} />
                   </mesh>
                 ))}
-                {/* Chest power cell */}
+                {/* Chest Arc Reactor */}
                 <mesh position={[0, 1.38, 0.19]} rotation={[Math.PI / 2, 0, 0]}>
                   <cylinderGeometry args={[0.08, 0.08, 0.04, 12]} />
                   <meshStandardMaterial color="#e0faff" emissive="#00e5ff" emissiveIntensity={3.5} toneMapped={false} />
@@ -112,11 +112,11 @@ export const ExecutiveInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
           </mesh>
         </group>
 
-        {/* Robo-Arm A1 & A2 Articulated Arms */}
+        {/* Dum-E & U Articulated Robotic Arms */}
         <DumeRobot position={[6.2, 0, 7.6]} phase={0} />
         <DumeRobot position={[13.0, 0, 8.8]} phase={2.1} />
 
-        {/* Vehicle hydraulic lift platform & performance coupe silhouette */}
+        {/* Supercar hydraulic lift platform & Audi R8 silhouette */}
         <group position={[-11.2, 0, -7.8]}>
           <mesh position={[0, 0.18, 0]}>
             <boxGeometry args={[3.4, 0.36, 5.4]} />
@@ -134,7 +134,7 @@ export const ExecutiveInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     );
   }
 
-  // Floors 76, 77 (CEO Suite), 78 (Founder Office & Boardroom)
+  // Floors 76, 77 (Pepper CEO Suite), 78 (Tony Office & Boardroom)
   const isCEO = floor.archetype === 'ceo_suite';
   const isTony = floor.archetype === 'tony_office';
 

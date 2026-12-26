@@ -73,7 +73,7 @@ export const CorporateInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
   if (floor.archetype === 'parking_deck') {
     return (
       <group>
-        <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0.14, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[50, 38]} />
           <meshStandardMaterial map={parkTex} roughness={0.85} />
         </mesh>

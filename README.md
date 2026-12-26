@@ -1,11 +1,9 @@
-# Velta Tower — Interactive 3D 93-Floor Skyscraper
+# Stark Tower — Interactive 3D 93-Floor Skyscraper
 
-An interactive 3D React Three Fiber architectural skyscraper featuring **3 subterranean levels (B3–B1) + 93 fully visitable floors (F01–F93)**, dynamic floor streaming, GPU instancing, 5 workable animated lift banks, real clickable doors (first click opens & enters inside, second click closes & exits outside), living NPCs, an original skyline environment, a modular Blender (`bpy`) asset pipeline, and a built-in global privacy/compliance layer.
-
-> **Original IP Notice:** All 3D geometry, signage (`VELTA` / Horizon `H`), textures, character names, and room layouts are original fictional works — zero third-party copyrighted characters, movie studios, or vehicle trademarks are used.
+A personal interactive 3D React Three Fiber recreation of **Stark Tower** (above Grand Central Terminal at 200 Park Ave / MetLife footprint) featuring **3 subterranean levels (B3–B1) + 93 fully visitable floors (F01–F93)**, dynamic floor streaming, GPU instancing, 5 workable animated lift banks, real clickable doors (first click opens & enters inside, second click closes & exits outside), living NPCs & Avengers characters, Midtown Manhattan skyline landmarks, and a modular Blender (`bpy`) asset pipeline.
 
 ## Key Features
-- **360° Interactive Architecture:** Smooth `OrbitControls` (scroll wheel zoom from skyline into individual rooms, left-drag 360° orbit, right-drag pan, `WASD`/Arrow keys navigation, and `Walk Floor` mode).
+- **360° Interactive Architecture (`OneSoftwareOffice` Controls):** Smooth `OrbitControls` with dedicated **Pan / Move** hand toggle (`panMode`), scroll wheel zoom, left-drag 360° orbit or free pan in any direction, right-drag pan, `WASD`/Arrow keys navigation, and `Walk Floor` mode.
 - **Real Interactive Doors:** Click any door on any floor (Main Lobby Entrance, Hidden Private Garage Blast Door, Exo-Suit Vault, Penthouse Landing Pad Sliding Glass, Resident Suites, Stairwells, etc.) to swing/slide it open and fly inside — click the door a second time to close and step back outside.
 - **Hybrid Performance Pipeline:** Always-mounted exterior shell with instanced 93-floor plates & mullions, dynamic floor streaming (`activeFloor ± 1` + linked duplexes), local procedural IBL reflections (zero external CDN requests), and instanced desks/monitors/server racks/city buildings.
 - **Workable 5-Bank Vertical Transit Core:**

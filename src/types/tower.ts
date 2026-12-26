@@ -52,7 +52,7 @@ export type CameraMode = 'orbit' | 'cutaway' | 'walk' | 'interior';
 
 export type TimeOfDay = 'day' | 'sunset' | 'night';
 
-export type SignageMode = 'VELTA' | 'HORIZON';
+export type SignageMode = 'STARK' | 'AVENGERS';
 
 export type DoorStyle = 'glass' | 'blast' | 'sliding_glass' | 'stairwell' | 'freight' | 'wood';
 
@@ -107,7 +107,7 @@ export interface NpcSpec {
   skinColor: string;
   hairColor: string;
   isHero?: boolean;
-  heroTag?: 'marcus' | 'elena' | 'cole' | 'sora' | 'magnus' | 'owen' | 'ravi';
+  heroTag?: 'tony' | 'pepper' | 'steve' | 'natasha' | 'thor' | 'clint' | 'bruce';
 }
 
 export interface FloorDef {

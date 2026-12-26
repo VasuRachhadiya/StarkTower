@@ -188,7 +188,7 @@ export const LiftSchematicPanel: React.FC = () => {
           >
             <span className="flex items-center gap-1">
               <Lock className="w-3 h-3" />
-              Director Override
+              Agent Coulson Override
             </span>
             <span>{coulsonOverride ? 'ON' : 'OFF'}</span>
           </button>

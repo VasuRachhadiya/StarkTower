@@ -107,7 +107,7 @@ const MEETING_NAMES = [
   'Global Summit Boardroom',
   'Holographic Strategy Suite',
   'Clean Energy Briefing Room',
-  'Velta Summit Keynote Theater',
+  'Stark Expo Keynote Theater',
   'Press & Media Auditorium',
   'Board of Directors Hall',
   'Client Innovation Lounge',
@@ -117,25 +117,25 @@ const MEETING_NAMES = [
 ];
 
 const WEBDEV_NAMES = [
-  'Velta Cloud Platform Team',
+  'Stark Cloud Platform Team',
   'Frontend Experience Studio',
   'Design Systems & UI/UX Lab',
   'WebGL & 3D Visualization Team',
   'API Gateway & GraphQL Squad',
   'Mobile & Cross-Platform Squad',
   'Realtime Telemetry Dashboard Team',
-  'Commerce & Platform Engineering',
+  'Commerce & StarkStore Engineering',
   'QA Automation & CI/CD Hub',
   'DevOps & Edge Deployment War Room',
 ];
 
 const OS_NAMES = [
-  'VeltaOS Kernel Architecture Lab',
+  'StarkOS Kernel Architecture Lab',
   'Neural UI & Holographic Shell',
   'Edge Runtime & Compiler Team',
   'Security Hypervisor Engineering',
-  'V.E.R.A. Voice & NLP Interface',
-  'Pulse-Grid Embedded OS Team',
+  'Jarvis Voice & NLP Interface',
+  'Arc-Grid Embedded OS Team',
   'Hardware-in-the-Loop Validation',
   'Distributed Systems War Room',
 ];
@@ -159,7 +159,7 @@ const REPAIR_NAMES = [
 ];
 
 const STUDENT_RD_NAMES = [
-  'University Clean Energy Fellows',
+  'MIT Clean Energy Fellows',
   'Bionic Prosthetics Research Lab',
   'Sustainable Battery Chemistry Lab',
   'Student Robotics Innovation Hub',
@@ -182,7 +182,7 @@ const PROTO_RD_NAMES = [
 const SHIELD_RD_NAMES = [
   'Classified Bio-Research Wing A',
   'Containment Analysis Chamber',
-  'Encrypted Defense Contract Lab',
+  'Encrypted S.H.I.E.L.D. Contract Lab',
   'Pathogen Screening & Diagnostics',
   'Zero-Trust Signal Intelligence Lab',
 ];
@@ -215,7 +215,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
 
   // Default template metadata
   let title = `Floor ${floor}`;
-  let department = 'Velta Dynamics';
+  let department = 'Stark Industries';
   let zone: ZoneId = 'corporate';
   let archetype: FloorArchetype = 'corporate_office';
   let securityLevel: 0 | 1 | 2 | 3 = 1;
@@ -231,7 +231,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
   let npcs: NpcSpec[] = [];
 
   if (floor === -3) {
-    title = 'Pulse Reactor & Power Core';
+    title = 'Arc Reactor & Power Core';
     department = 'Sub-Level Power Generation';
     zone = 'basement';
     archetype = 'arc_reactor';
@@ -241,10 +241,10 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#020617';
     windowGlowColor = '#00e5ff';
     windowGlowIntensity = 1.6;
-    description = 'Self-sustaining cyan Pulse Reactor chamber powering the entire tower off the city grid.';
-    keywords = ['pulse reactor', 'reactor', 'power core', 'basement', 'energy', 'b3', 'cooling'];
+    description = 'Self-sustaining cyan Arc Reactor chamber powering the entire tower off the Manhattan grid.';
+    keywords = ['arc reactor', 'power core', 'basement', 'energy', 'b3', 'cooling'];
     doors.push(
-      makeRoomDoor(floor, 'reactor-chamber', 'Pulse Reactor Core Chamber', 'REACTOR CORE', 'blast', [0, 0, 6.2], 'x', [0, 1.9, 6.5], [0, 1.9, -2.5], { accent: '#00e5ff', restricted: true, width: 2.8 }),
+      makeRoomDoor(floor, 'reactor-chamber', 'Arc Reactor Core Chamber', 'REACTOR CORE', 'blast', [0, 0, 6.2], 'x', [0, 1.9, 6.5], [0, 1.9, -2.5], { accent: '#00e5ff', restricted: true, width: 2.8 }),
       makeRoomDoor(floor, 'control-bay', 'Power Telemetry Deck', 'TELEMETRY', 'glass', [-14, 0, 8], 'z', [-4.5, 1.6, 0], [3.8, 1.6, 0], { accent: '#38bdf8' }),
     );
     npcs = [
@@ -263,8 +263,8 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#1e293b';
     windowGlowColor = '#fde68a';
     windowGlowIntensity = 0.45;
-    description = 'Multi-lane subterranean parking with electric coupe bays, EV chargers, and heavy freight loading docks.';
-    keywords = ['parking', 'garage', 'loading bay', 'coupe', 'car', 'b2', 'freight', 'luggage lift'];
+    description = 'Multi-lane subterranean parking with Audi R8 supercar bays, EV chargers, and heavy freight loading docks.';
+    keywords = ['parking', 'garage', 'loading bay', 'audi', 'car', 'b2', 'freight', 'luggage lift'];
     doors.push(
       makeRoomDoor(floor, 'supercar-bay', 'Supercar & EV Charging Bay', 'EV GARAGE', 'blast', [-13, 0, 7], 'x', [0, 1.9, 7], [0, 1.9, -3.5], { accent: '#f59e0b', width: 3.0 }),
       makeRoomDoor(floor, 'loading-dock', 'Heavy Freight Loading Dock', 'LOADING DOCK', 'freight', [12, 0, -5], 'x', [0, 2.0, -7], [0, 2.0, 3.8], { accent: '#eab308', width: 3.0 }),
@@ -296,7 +296,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ];
   } else if (floor === 1) {
     title = 'Main Public Lobby & Hidden Private Garage';
-    department = 'Grand Atrium • Main Entrance';
+    department = 'Grand Atrium • Park Ave Entrance';
     zone = 'lobby';
     archetype = 'lobby_garage';
     securityLevel = 0;
@@ -305,18 +305,18 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#0f172a';
     windowGlowColor = '#e0f2fe';
     windowGlowIntensity = 0.9;
-    description = 'Double-height marble atrium with holographic sculpture in front, and a concealed private fleet garage behind rear blast doors.';
-    keywords = ['lobby', 'entrance', 'reception', 'atrium', 'hidden garage', 'private garage', 'avenue', 'f01', 'express lift'];
+    description = 'Double-height marble atrium with Stark Expo sculpture in front, and Tony Stark’s concealed private Avengers garage behind rear blast doors.';
+    keywords = ['lobby', 'entrance', 'reception', 'atrium', 'hidden garage', 'private garage', 'park avenue', 'f01', 'express lift'];
     linkedFloors = [2];
     doors.push(
-      makeRoomDoor(floor, 'main-entrance', 'Main Lobby Atrium', 'MAIN ENTRANCE', 'sliding_glass', [0, 0, halfD - 0.5], 'x', [0, 2.2, -9.5], [0, 2.6, 13.0], { accent: '#38bdf8', width: 4.0, height: 3.1 }),
+      makeRoomDoor(floor, 'main-entrance', 'Main Lobby Atrium (Park Ave)', 'MAIN ENTRANCE', 'sliding_glass', [0, 0, halfD - 0.5], 'x', [0, 2.2, -9.5], [0, 2.6, 13.0], { accent: '#38bdf8', width: 4.0, height: 3.1 }),
       makeRoomDoor(floor, 'reception-desk', 'Lobby Reception & Security', 'RECEPTION', 'glass', [11, 0, 10], 'z', [4.5, 1.7, 0], [-4.0, 1.7, 0], { accent: '#22d3ee' }),
-      makeRoomDoor(floor, 'private-garage', 'Hidden Private Fleet Garage', 'PRIVATE GARAGE', 'blast', [0, 0, -6.2], 'x', [0, 2.0, -7.8], [0, 2.0, 4.2], { accent: '#f59e0b', restricted: true, width: 3.4, height: 2.9 }),
+      makeRoomDoor(floor, 'private-garage', 'Hidden Private Avengers Garage', 'PRIVATE GARAGE', 'blast', [0, 0, -6.2], 'x', [0, 2.0, -7.8], [0, 2.0, 4.2], { accent: '#f59e0b', restricted: true, width: 3.4, height: 2.9 }),
     );
     npcs = [
-      makeNpc(floor, 0, 'H. Vance', 'Head of Security', 'patrol', [-11, 0, 12], ['#1e293b'], { patrolTo: [11, 0, 12] }),
+      makeNpc(floor, 0, 'H. Hogan', 'Head of Security', 'patrol', [-11, 0, 12], ['#1e293b'], { patrolTo: [11, 0, 12] }),
       makeNpc(floor, 1, 'L. Carter', 'Lead Receptionist', 'typing', [0, 0, 11.5], ['#0284c7']),
-      makeNpc(floor, 2, 'Guest Visitor', 'Summit Guest', 'walking', [-6, 0, 16], CORP_SUITS, { patrolTo: [6, 0, 16] }),
+      makeNpc(floor, 2, 'Guest Visitor', 'Stark Expo Guest', 'walking', [-6, 0, 16], CORP_SUITS, { patrolTo: [6, 0, 16] }),
       makeNpc(floor, 3, 'Security Officer', 'Lobby Patrol', 'patrol', [15, 0, 6], ['#0f172a'], { patrolTo: [15, 0, 14] }),
       makeNpc(floor, 4, 'Fleet Mechanic', 'Private Garage Tech', 'repair', [5, 0, -13], TECH_SUITS),
     ];
@@ -365,7 +365,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
   } else if (floor >= 6 && floor <= 15) {
     const dept = CORP_DEPTS[floor - 6];
     title = `${dept} Floor`;
-    department = 'Velta Dynamics Corporate HQ';
+    department = 'Stark Industries Corporate HQ';
     zone = 'corporate';
     archetype = 'corporate_office';
     securityLevel = 1;
@@ -448,15 +448,15 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#090e14';
     windowGlowColor = '#6ee7b7';
     windowGlowIntensity = 0.72;
-    description = `Kernel compilation clusters, VeltaOS interface labs, hardware-in-the-loop benches, and neural runtime diagnostics.`;
-    keywords = ['os build', 'kernel', 'systems', 'veltaos', 'compiler', 'firmware', 'ai interface', oName.toLowerCase()];
+    description = `Kernel compilation clusters, StarkOS interface labs, hardware-in-the-loop benches, and neural runtime diagnostics.`;
+    keywords = ['os build', 'kernel', 'systems', 'starkos', 'compiler', 'firmware', 'ai interface', oName.toLowerCase()];
     doors.push(
       makeRoomDoor(floor, 'kernel-lab', oName, 'OS LAB', 'glass', [-12, 0, 5.0], 'x', [0, 1.7, 6.0], [0, 1.7, -3.4], { accent: '#10b981' }),
       makeRoomDoor(floor, 'hil-bench', 'Hardware-in-the-Loop Bay', 'HIL BAY', 'glass', [11, 0, 5.0], 'x', [0, 1.7, 6.0], [0, 1.7, -3.4], { accent: '#34d399' }),
     );
     npcs = [
       makeNpc(floor, 0, 'Kernel Architect', 'Core Systems', 'typing', [-12, 0, 10], TECH_SUITS),
-      makeNpc(floor, 1, 'Firmware Dev', 'VeltaOS Build', 'repair', [11, 0, 9.5], TECH_SUITS),
+      makeNpc(floor, 1, 'Firmware Dev', 'StarkOS Build', 'repair', [11, 0, 9.5], TECH_SUITS),
       makeNpc(floor, 2, 'Security Eng', 'Hypervisor', 'typing', [14.5, 0, 9.5], TECH_SUITS),
     ];
   } else if (floor >= 44 && floor <= 49) {
@@ -494,7 +494,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#fed7aa';
     windowGlowIntensity = 0.62;
     description = floor === 55
-      ? 'Top corporate floor featuring hardware repair bays and the biometric V.E.R.A. checkpoint into Restricted R&D (F56–78).'
+      ? 'Top corporate floor featuring hardware repair bays and the biometric J.A.R.V.I.S. checkpoint into Restricted R&D (F56–78).'
       : 'Electronics diagnostics benches, drone repair cradles, calibration equipment, and building control consoles.';
     keywords = ['repair', 'hardware', 'robotics', 'electronics', 'engineering', 'checkpoint', 'security', rName.toLowerCase()];
     doors.push(
@@ -526,7 +526,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     );
     npcs = [
       makeNpc(floor, 0, 'Fellow Researcher', 'Student Scientist', 'research', [-11, 0, 9.0], LAB_COATS),
-      makeNpc(floor, 1, 'Engineering Intern', 'Prototype Builder', 'typing', [-14, 0, 8.8], LAB_COATS),
+      makeNpc(floor, 1, 'MIT Intern', 'Prototype Builder', 'typing', [-14, 0, 8.8], LAB_COATS),
       makeNpc(floor, 2, 'Lab Mentor', 'Lead Scientist', 'observing', [10, 0, 8.5], LAB_COATS),
       makeNpc(floor, 3, 'Research Student', 'Study Session', 'meeting', [13, 0, 8.5], ['#4c1d95', '#6d28d9']),
     ];
@@ -556,7 +556,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
   } else if (floor >= 71 && floor <= 75) {
     const cName = SHIELD_RD_NAMES[floor - 71];
     title = cName;
-    department = 'Classified Bio & Defense Labs';
+    department = 'Classified Bio & S.H.I.E.L.D. Labs';
     zone = 'research';
     archetype = 'classified_bio_shield';
     securityLevel = 2;
@@ -565,15 +565,15 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#090c12';
     windowGlowColor = '#fda4af';
     windowGlowIntensity = 0.72;
-    description = 'Reinforced glass containment chambers, encrypted defense contract workstations, and bio-hazard scanners.';
-    keywords = ['classified', 'defense', 'bio', 'containment', 'restricted', 'research', cName.toLowerCase()];
+    description = 'Reinforced glass containment chambers, encrypted S.H.I.E.L.D. contract workstations, and bio-hazard scanners.';
+    keywords = ['classified', 'shield', 'bio', 'containment', 'restricted', 'research', cName.toLowerCase()];
     doors.push(
       makeRoomDoor(floor, 'containment', 'Containment Observation Bay', 'CONTAINMENT', 'blast', [-10, 0, 4.4], 'x', [0, 1.7, 5.2], [0, 1.7, -3.0], { accent: '#f43f5e', restricted: true }),
-      makeRoomDoor(floor, 'contract-term', 'Encrypted Contract Suite', 'CONTRACT OPS', 'blast', [10, 0, 4.4], 'x', [0, 1.7, 5.2], [0, 1.7, -3.0], { accent: '#ef4444', restricted: true }),
+      makeRoomDoor(floor, 'shield-term', 'Encrypted Contract Suite', 'SHIELD OPS', 'blast', [10, 0, 4.4], 'x', [0, 1.7, 5.2], [0, 1.7, -3.0], { accent: '#ef4444', restricted: true }),
     );
     npcs = [
       makeNpc(floor, 0, 'Bio Specialist', 'Containment', 'research', [-10, 0, 8.2], LAB_COATS),
-      makeNpc(floor, 1, 'Security Analyst', 'Defense Liaison', 'typing', [10, 0, 8.2], ['#1e293b']),
+      makeNpc(floor, 1, 'Security Analyst', 'SHIELD Liaison', 'typing', [10, 0, 8.2], ['#1e293b']),
     ];
   } else if (floor === 76) {
     title = 'Grand Executive Guest Hall';
@@ -598,7 +598,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
       makeNpc(floor, 1, 'Diplomat Guest', 'Visitor', 'lounging', [-10, 0, 8.0], CORP_SUITS),
     ];
   } else if (floor === 77) {
-    title = 'CEO Suite — Elena Vance';
+    title = 'CEO Suite — Pepper Potts';
     department = 'Executive Leadership Wing';
     zone = 'executive';
     archetype = 'ceo_suite';
@@ -609,18 +609,18 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#fef08a';
     windowGlowIntensity = 0.9;
     linkedFloors = [76, 78];
-    description = 'Warm walnut-wood and glass CEO suite overlooking the skyline with assistant lobby and private lounge.';
-    keywords = ['ceo', 'elena vance', 'executive', 'suite', 'leadership', 'f77'];
+    description = 'Warm walnut-wood and glass CEO suite overlooking Midtown Manhattan with assistant lobby and private lounge.';
+    keywords = ['ceo', 'pepper potts', 'executive', 'suite', 'leadership', 'f77'];
     doors.push(
-      makeRoomDoor(floor, 'ceo-office', 'Elena Vance CEO Office', 'CEO OFFICE', 'wood', [9.5, 0, 4.4], 'x', [0, 1.75, 5.2], [0, 1.75, -3.0], { accent: '#f59e0b', restricted: true }),
+      makeRoomDoor(floor, 'pepper-office', 'Pepper Potts CEO Office', 'CEO OFFICE', 'wood', [9.5, 0, 4.4], 'x', [0, 1.75, 5.2], [0, 1.75, -3.0], { accent: '#f59e0b', restricted: true }),
       makeRoomDoor(floor, 'exec-assistants', 'Leadership Lounge', 'LOUNGE', 'glass', [-10.5, 0, 4.4], 'x', [0, 1.75, 5.2], [0, 1.75, -3.0], { accent: '#fbbf24' }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Elena Vance', 'CEO, Velta Dynamics', 'typing', [10.5, 0, 8.5], ['#e2e8f0'], { skinColor: '#f6dfd0', hairColor: '#c2612b', isHero: true, heroTag: 'elena' }),
+      makeNpc(floor, 0, 'Pepper Potts', 'CEO, Stark Industries', 'typing', [10.5, 0, 8.5], ['#e2e8f0'], { skinColor: '#f6dfd0', hairColor: '#c2612b', isHero: true, heroTag: 'pepper' }),
       makeNpc(floor, 1, 'Executive Assistant', 'CEO Office', 'walking', [-9, 0, 8.2], CORP_SUITS, { patrolTo: [-4, 0, 8.2] }),
     ];
   } else if (floor === 78) {
-    title = 'Founder Office & Executive Boardroom';
+    title = 'Tony Stark Office & High-Level Boardroom';
     department = 'Executive Leadership Wing';
     zone = 'executive';
     archetype = 'tony_office';
@@ -631,19 +631,19 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#bae6fd';
     windowGlowIntensity = 0.95;
     linkedFloors = [77];
-    description = 'Sleek executive boardroom featuring a holographic global globe, private bar, and secure transition to the Workshop above.';
-    keywords = ['founder', 'marcus vance', 'office', 'boardroom', 'executive', 'f78', 'hologram'];
+    description = 'Sleek executive boardroom featuring a holographic global globe, private bar, and secure transition to the Workshop below/above.';
+    keywords = ['tony stark', 'office', 'boardroom', 'executive', 'f78', 'hologram'];
     doors.push(
-      makeRoomDoor(floor, 'exec-boardroom', 'Executive Hologram Boardroom', 'BOARDROOM', 'glass', [9.5, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.0], { accent: '#38bdf8', restricted: true }),
+      makeRoomDoor(floor, 'tony-boardroom', 'Executive Hologram Boardroom', 'BOARDROOM', 'glass', [9.5, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.0], { accent: '#38bdf8', restricted: true }),
       makeRoomDoor(floor, 'private-bar', 'Sky Executive Lounge', 'PRIVATE BAR', 'wood', [-10, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.0], { accent: '#f59e0b', restricted: true }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Marcus Vance', 'Chief Technologist', 'observing', [9.5, 0, 8.0], ['#1e293b'], { skinColor: '#e8c0a0', hairColor: '#1a1614', isHero: true, heroTag: 'marcus' }),
+      makeNpc(floor, 0, 'Tony Stark', 'Chief Technologist', 'observing', [9.5, 0, 8.0], ['#1e293b'], { skinColor: '#e8c0a0', hairColor: '#1a1614', isHero: true, heroTag: 'tony' }),
       makeNpc(floor, 1, 'Board Advisor', 'Executive Council', 'meeting', [12.5, 0, 7.6], CORP_SUITS),
     ];
   } else if (floor === 79) {
-    title = 'Private Workshop & Exo-Suit Vault';
-    department = 'Marcus Vance • Personal R&D';
+    title = 'Private Workshop & Iron Legion Vault';
+    department = 'Tony Stark • Personal R&D';
     zone = 'workshop';
     archetype = 'workshop_armor';
     securityLevel = 3;
@@ -652,20 +652,20 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#070b14';
     windowGlowColor = '#7dd3fc';
     windowGlowIntensity = 1.2;
-    description = 'Fortified soundproof workshop with Exo-Suit alcoves (Units I–VII), Robo-Arm A1 & A2, holo design tables, vehicle lift, and heavy freight bay.';
-    keywords = ['workshop', 'exo-suit', 'armor', 'robot', 'marcus vance', 'unit', 'sentinel', 'f79', 'suit'];
+    description = 'Fortified soundproof workshop with Hall of Armor suits (Mark I–XLII), Dum-E & U robotic arms, holo suit tables, supercar lift, and heavy freight bay.';
+    keywords = ['workshop', 'hall of armor', 'iron man', 'dum-e', 'tony stark', 'mark', 'iron legion', 'f79', 'suit'];
     doors.push(
-      makeRoomDoor(floor, 'exo-suit-bay', 'Exo-Suit Alcoves', 'EXO-SUIT BAY', 'blast', [-9.8, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.2], { accent: '#ef4444', restricted: true, width: 2.4 }),
+      makeRoomDoor(floor, 'hall-of-armor', 'Hall of Armor Alcoves', 'HALL OF ARMOR', 'blast', [-9.8, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.2], { accent: '#ef4444', restricted: true, width: 2.4 }),
       makeRoomDoor(floor, 'holo-bench', 'Suit Design Holo-Workshop', 'WORKSHOP', 'glass', [9.5, 0, 4.2], 'x', [0, 1.75, 5.0], [0, 1.75, -3.2], { accent: '#38bdf8', restricted: true }),
-      makeRoomDoor(floor, 'freight-bay', 'Workshop Freight & Gear Bay', 'FREIGHT BAY', 'freight', [5.0, 0, -5.0], 'x', [0, 1.8, -5.2], [0, 1.8, 2.8], { accent: '#eab308', restricted: true }),
+      makeRoomDoor(floor, 'freight-bay', 'Workshop Freight & Armor Bay', 'FREIGHT BAY', 'freight', [5.0, 0, -5.0], 'x', [0, 1.8, -5.2], [0, 1.8, 2.8], { accent: '#eab308', restricted: true }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Marcus Vance', 'Chief Engineer', 'repair', [9.5, 0, 8.0], ['#0284c7'], { skinColor: '#e8c0a0', hairColor: '#1a1614', isHero: true, heroTag: 'marcus' }),
-      makeNpc(floor, 1, 'Sentinel Drone', 'Automated Guard', 'observing', [-11.5, 0, -7.2], ['#334155']),
+      makeNpc(floor, 0, 'Tony Stark', 'Iron Man', 'repair', [9.5, 0, 8.0], ['#991b1b'], { skinColor: '#e8c0a0', hairColor: '#1a1614', isHero: true, heroTag: 'tony' }),
+      makeNpc(floor, 1, 'Iron Legion Drone', 'Automated Guard', 'observing', [-11.5, 0, -7.2], ['#334155']),
     ];
   } else if (floor === 80) {
-    title = 'Horizon Penthouse & Landing Pad';
-    department = 'Skyline Duplex • Lower Level';
+    title = 'Avengers Penthouse & Landing Pad';
+    department = 'Iconic Duplex • Lower Level';
     zone = 'penthouse';
     archetype = 'penthouse_lower';
     securityLevel = 3;
@@ -675,22 +675,22 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#bae6fd';
     windowGlowIntensity = 1.25;
     linkedFloors = [81];
-    description = 'Panoramic social hub with sunken lounge sofas, glowing bar, gourmet kitchen, briefing hologram, and sliding glass doors out to the Cantilevered VTOL Landing Pad.';
-    keywords = ['penthouse', 'common room', 'kitchen', 'bar', 'landing pad', 'vtol', 'horizon', 'f80', 'lounge'];
+    description = 'The iconic MCU Avengers social hub with sunken lounge sofas, glowing bar, gourmet kitchen, mission briefing hologram, and sliding glass doors out to the Cantilevered Quinjet Landing Pad.';
+    keywords = ['penthouse', 'common room', 'kitchen', 'bar', 'landing pad', 'quinjet', 'avengers', 'f80', 'lounge'];
     doors.push(
-      makeRoomDoor(floor, 'landing-pad-door', 'Cantilevered Landing Pad & VTOL', 'LANDING PAD', 'sliding_glass', [-1.0, 0, halfD - 0.3], 'x', [0, 3.0, 15.5], [0, 2.1, -6.0], { accent: '#22d3ee', width: 4.0, height: 3.0 }),
+      makeRoomDoor(floor, 'landing-pad-door', 'Cantilevered Landing Pad & Quinjet', 'LANDING PAD', 'sliding_glass', [-1.0, 0, halfD - 0.3], 'x', [0, 3.0, 15.5], [0, 2.1, -6.0], { accent: '#22d3ee', width: 4.0, height: 3.0 }),
       makeRoomDoor(floor, 'penthouse-bar', 'Glowing Bar & Gourmet Kitchen', 'BAR & KITCHEN', 'glass', [9.5, 0, 4.0], 'x', [0, 1.7, 4.8], [0, 1.7, -3.2], { accent: '#f59e0b' }),
-      makeRoomDoor(floor, 'sunken-lounge', 'Sunken Horizon Lounge', 'COMMON ROOM', 'glass', [-9.5, 0, 4.0], 'x', [0, 1.7, 4.8], [0, 1.7, -3.2], { accent: '#38bdf8' }),
+      makeRoomDoor(floor, 'sunken-lounge', 'Sunken Avengers Lounge', 'COMMON ROOM', 'glass', [-9.5, 0, 4.0], 'x', [0, 1.7, 4.8], [0, 1.7, -3.2], { accent: '#38bdf8' }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Marcus Vance', 'Host / Founder', 'lounging', [9.2, 0, 7.6], ['#1e293b'], { isHero: true, heroTag: 'marcus', skinColor: '#e8c0a0', hairColor: '#1a1614' }),
-      makeNpc(floor, 1, 'Cole Mercer', 'Field Lead', 'lounging', [-9.5, 0, 7.8], ['#1d4ed8'], { isHero: true, heroTag: 'cole', skinColor: '#f2d2b6', hairColor: '#b48a52' }),
-      makeNpc(floor, 2, 'Sora Chen', 'Tactical Lead', 'walking', [-1.0, 0, 8.8], ['#0f172a'], { isHero: true, heroTag: 'sora', patrolTo: [4.5, 0, 8.8], skinColor: '#f6dfd0', hairColor: '#9a3412' }),
-      makeNpc(floor, 3, 'Magnus Lind', 'Heavy Ops', 'lounging', [-12.0, 0, 6.2], ['#7f1d1d'], { isHero: true, heroTag: 'magnus', skinColor: '#f2d2b6', hairColor: '#ca8a04' }),
+      makeNpc(floor, 0, 'Tony Stark', 'Host / Iron Man', 'lounging', [9.2, 0, 7.6], ['#1e293b'], { isHero: true, heroTag: 'tony', skinColor: '#e8c0a0', hairColor: '#1a1614' }),
+      makeNpc(floor, 1, 'Steve Rogers', 'Captain America', 'lounging', [-9.5, 0, 7.8], ['#1d4ed8'], { isHero: true, heroTag: 'steve', skinColor: '#f2d2b6', hairColor: '#b48a52' }),
+      makeNpc(floor, 2, 'Natasha Romanoff', 'Black Widow', 'walking', [-1.0, 0, 8.8], ['#0f172a'], { isHero: true, heroTag: 'natasha', patrolTo: [4.5, 0, 8.8], skinColor: '#f6dfd0', hairColor: '#9a3412' }),
+      makeNpc(floor, 3, 'Thor Odinson', 'God of Thunder', 'lounging', [-12.0, 0, 6.2], ['#7f1d1d'], { isHero: true, heroTag: 'thor', skinColor: '#f2d2b6', hairColor: '#ca8a04' }),
     ];
   } else if (floor === 81) {
     title = 'Penthouse Mezzanine & Strategy Loft';
-    department = 'Skyline Duplex • Upper Level';
+    department = 'Iconic Duplex • Upper Level';
     zone = 'penthouse';
     archetype = 'penthouse_upper';
     securityLevel = 3;
@@ -700,18 +700,18 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#bae6fd';
     windowGlowIntensity = 1.1;
     linkedFloors = [80];
-    description = 'Upper split-level gallery overlooking the Penthouse lounge and VTOL deck, complete with briefing consoles and glass railings.';
+    description = 'Upper split-level gallery overlooking the Penthouse lounge and Quinjet deck, complete with briefing consoles and glass railings.';
     keywords = ['penthouse', 'mezzanine', 'duplex', 'loft', 'briefing', 'f81'];
     doors.push(
       makeRoomDoor(floor, 'loft-gallery', 'Overlook Strategy Loft', 'MEZZANINE', 'glass', [9.0, 0, 3.8], 'x', [0, 1.7, 4.8], [0, 1.7, -3.0], { accent: '#38bdf8' }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Owen Brooks', 'Recon Lead', 'observing', [8.5, 0, 7.6], ['#312e81'], { isHero: true, heroTag: 'owen', skinColor: '#f2d2b6', hairColor: '#5c4033' }),
-      makeNpc(floor, 1, 'Dr. Ravi Nair', 'Chief Scientist', 'research', [-9.0, 0, 7.4], ['#3f6212'], { isHero: true, heroTag: 'ravi', skinColor: '#e8c0a0', hairColor: '#1f2937' }),
+      makeNpc(floor, 0, 'Clint Barton', 'Hawkeye', 'observing', [8.5, 0, 7.6], ['#312e81'], { isHero: true, heroTag: 'clint', skinColor: '#f2d2b6', hairColor: '#5c4033' }),
+      makeNpc(floor, 1, 'Bruce Banner', 'Scientist', 'research', [-9.0, 0, 7.4], ['#3f6212'], { isHero: true, heroTag: 'bruce', skinColor: '#e8c0a0', hairColor: '#1f2937' }),
     ];
   } else if (floor === 82) {
     title = 'Sky Swimming Pool & Spa';
-    department = 'Resident Lifestyle Deck';
+    department = 'Avengers Lifestyle Deck';
     zone = 'avengers';
     archetype = 'sky_pool';
     securityLevel = 3;
@@ -720,7 +720,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#082f49';
     windowGlowColor = '#67e8f9';
     windowGlowIntensity = 1.15;
-    description = 'Heated glass-edge infinity swimming pool overlooking the city skyline, loungers, tropical greenery, sauna, and spa suites.';
+    description = 'Heated glass-edge infinity swimming pool overlooking Midtown Manhattan, loungers, tropical greenery, sauna, and spa suites.';
     keywords = ['swimming pool', 'pool', 'spa', 'sauna', 'sky pool', 'infinity', 'f82', 'relax'];
     doors.push(
       makeRoomDoor(floor, 'pool-deck', 'Cantilevered Infinity Pool Deck', 'POOL DECK', 'sliding_glass', [0, 0, 4.4], 'x', [0, 1.9, 4.6], [0, 1.9, -2.5], { accent: '#22d3ee', width: 2.6 }),
@@ -728,12 +728,12 @@ function buildFloor(floor: FloorNumber): FloorDef {
     );
     npcs = [
       makeNpc(floor, 0, 'Guest Swimmer', 'Pool', 'swimming', [0, -0.35, 7.6], ['#0284c7']),
-      makeNpc(floor, 1, 'Cole Mercer', 'Morning Lap', 'swimming', [3.2, -0.35, 7.8], ['#1d4ed8'], { isHero: true, heroTag: 'cole' }),
+      makeNpc(floor, 1, 'Steve Rogers', 'Morning Lap', 'swimming', [3.2, -0.35, 7.8], ['#1d4ed8'], { isHero: true, heroTag: 'steve' }),
       makeNpc(floor, 2, 'Spa Guest', 'Lounging', 'lounging', [-8.5, 0, 6.2], ['#e2e8f0']),
     ];
   } else if (floor === 83) {
     title = 'Gaming, Esports & Home Cinema';
-    department = 'Resident Entertainment Deck';
+    department = 'Avengers Entertainment Deck';
     zone = 'avengers';
     archetype = 'gaming_entertainment';
     securityLevel = 3;
@@ -749,13 +749,13 @@ function buildFloor(floor: FloorNumber): FloorDef {
       makeRoomDoor(floor, 'home-cinema', 'Tiered Private Home Cinema', 'CINEMA', 'wood', [8.0, 0, 3.8], 'x', [0, 1.7, 3.8], [0, 1.7, -2.6], { accent: '#a855f7' }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Owen Brooks', 'Arcade High-Score', 'gaming', [-9.0, 0, 6.6], ['#312e81'], { isHero: true, heroTag: 'owen' }),
-      makeNpc(floor, 1, 'Sam Rivera', 'Esports Pod', 'gaming', [-6.0, 0, 6.8], ['#e11d48']),
+      makeNpc(floor, 0, 'Clint Barton', 'Arcade High-Score', 'gaming', [-9.0, 0, 6.6], ['#312e81'], { isHero: true, heroTag: 'clint' }),
+      makeNpc(floor, 1, 'Peter Intern', 'Esports Pod', 'gaming', [-6.0, 0, 6.8], ['#e11d48']),
       makeNpc(floor, 2, 'Guest Gamer', 'Racing Sim', 'gaming', [7.8, 0, 6.8], TECH_SUITS),
     ];
   } else if (floor === 84) {
     title = 'Grand Culinary Kitchen & Communal Dining';
-    department = 'Resident Culinary Floor';
+    department = 'Avengers Culinary Floor';
     zone = 'avengers';
     archetype = 'grand_kitchen';
     securityLevel = 3;
@@ -764,7 +764,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#1c1917';
     windowGlowColor = '#fde68a';
     windowGlowIntensity = 0.85;
-    description = 'Stainless-steel chef islands, commercial ranges, walk-in pantry/store room, and panoramic communal dining hall.';
+    description = 'Stainless-steel chef islands, commercial ranges, walk-in pantry/store room, and panoramic Manhattan communal dining hall.';
     keywords = ['kitchen', 'dining', 'chef', 'food', 'pantry', 'f84', 'culinary'];
     doors.push(
       makeRoomDoor(floor, 'chef-kitchen', 'Chef Islands & Prep Kitchen', 'KITCHEN', 'glass', [-8.5, 0, 3.6], 'x', [0, 1.65, 3.8], [0, 1.65, -2.4], { accent: '#f59e0b' }),
@@ -773,7 +773,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     npcs = [
       makeNpc(floor, 0, 'Chef Marcel', 'Executive Chef', 'cooking', [-8.5, 0, 6.2], ['#f8fafc']),
       makeNpc(floor, 1, 'Sous Chef', 'Prep Island', 'cooking', [-6.0, 0, 6.2], ['#e2e8f0']),
-      makeNpc(floor, 2, 'Magnus Lind', 'Dining', 'lounging', [7.8, 0, 6.2], ['#7f1d1d'], { isHero: true, heroTag: 'magnus' }),
+      makeNpc(floor, 2, 'Thor Odinson', 'Feasting', 'lounging', [7.8, 0, 6.2], ['#7f1d1d'], { isHero: true, heroTag: 'thor' }),
     ];
   } else if (floor === 85) {
     title = 'Grand Guest Social Hall';
@@ -797,7 +797,7 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ];
   } else if (floor === 86 || floor === 87) {
     title = `Luxury Guest Bedroom Suites (${floor === 86 ? 'West Wing' : 'East Wing'})`;
-    department = 'Resident Hospitality';
+    department = 'Avengers Hospitality';
     zone = 'avengers';
     archetype = 'guest_bedrooms';
     securityLevel = 3;
@@ -818,8 +818,8 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ];
   } else if (floor === 88 || floor === 89) {
     title = floor === 88
-      ? 'Resident Living Quarters (Cole, Sora & Magnus)'
-      : 'Resident Living Quarters (Marcus & Elena, Owen, Ravi)';
+      ? 'Avengers Living Quarters (Steve, Natasha & Thor)'
+      : 'Avengers Living Quarters (Tony & Pepper, Clint, Bruce)';
     department = 'Private Residences';
     zone = 'avengers';
     archetype = 'avengers_apartments';
@@ -831,31 +831,31 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowIntensity = 0.85;
     linkedFloors = floor === 88 ? [89] : [88];
     description = floor === 88
-      ? 'Custom themed private apartments for Cole Mercer (warm minimalist), Sora Chen (sleek tactical), and Magnus Lind (Nordic dining hall).'
-      : 'Master residence for Marcus & Elena Vance alongside custom private suites for Owen Brooks and Dr. Ravi Nair.';
-    keywords = ['apartment', 'living quarters', 'suites', 'cole', 'sora', 'magnus', 'owen', 'ravi', 'marcus', 'elena', 'bedroom', 'f' + floor];
+      ? 'Custom themed private apartments for Steve Rogers (warm minimalist), Natasha Romanoff (sleek tactical), and Thor (Asgardian dining hall).'
+      : 'Master residence for Tony & Pepper alongside custom private suites for Clint Barton and Bruce Banner.';
+    keywords = ['apartment', 'living quarters', 'avengers', 'steve rogers', 'natasha', 'thor', 'clint', 'bruce', 'tony', 'pepper', 'bedroom', 'f' + floor];
     if (floor === 88) {
       doors.push(
-        makeRoomDoor(floor, 'apt-cole', "Cole Mercer's Apartment", 'COLE MERCER', 'wood', [-7.6, 0, 3.2], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#3b82f6' }),
-        makeRoomDoor(floor, 'apt-sora', "Sora Chen's Suite", 'SORA CHEN', 'glass', [0, 0, 3.6], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#ef4444' }),
-        makeRoomDoor(floor, 'apt-magnus', "Magnus Lind's Hall", 'MAGNUS LIND', 'wood', [6.8, 0, 3.2], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#f59e0b' }),
+        makeRoomDoor(floor, 'apt-steve', "Steve Rogers' Apartment", 'STEVE ROGERS', 'wood', [-7.6, 0, 3.2], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#3b82f6' }),
+        makeRoomDoor(floor, 'apt-natasha', "Natasha Romanoff's Suite", 'NATASHA', 'glass', [0, 0, 3.6], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#ef4444' }),
+        makeRoomDoor(floor, 'apt-thor', "Thor's Asgardian Hall", 'THOR', 'wood', [6.8, 0, 3.2], 'x', [0, 1.55, 3.0], [0, 1.55, -2.2], { accent: '#f59e0b' }),
       );
       npcs = [
-        makeNpc(floor, 0, 'Cole Mercer', 'Apartment', 'lounging', [-7.5, 0, 5.2], ['#1d4ed8'], { isHero: true, heroTag: 'cole' }),
-        makeNpc(floor, 1, 'Sora Chen', 'Tactical Suite', 'typing', [0, 0, 5.4], ['#0f172a'], { isHero: true, heroTag: 'sora' }),
-        makeNpc(floor, 2, 'Magnus Lind', 'Dining Hall', 'lounging', [6.8, 0, 5.2], ['#7f1d1d'], { isHero: true, heroTag: 'magnus' }),
+        makeNpc(floor, 0, 'Steve Rogers', 'Apartment', 'lounging', [-7.5, 0, 5.2], ['#1d4ed8'], { isHero: true, heroTag: 'steve' }),
+        makeNpc(floor, 1, 'Natasha Romanoff', 'Tactical Suite', 'typing', [0, 0, 5.4], ['#0f172a'], { isHero: true, heroTag: 'natasha' }),
+        makeNpc(floor, 2, 'Thor Odinson', 'Asgardian Table', 'lounging', [6.8, 0, 5.2], ['#7f1d1d'], { isHero: true, heroTag: 'thor' }),
       ];
     } else {
       doors.push(
-        makeRoomDoor(floor, 'apt-marcus', 'Marcus & Elena Master Suite', 'MARCUS & ELENA', 'glass', [-7.0, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#38bdf8' }),
-        makeRoomDoor(floor, 'apt-owen', "Owen Brooks' Suite", 'OWEN BROOKS', 'wood', [0, 0, 3.4], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#8b5cf6' }),
-        makeRoomDoor(floor, 'apt-ravi', "Dr. Ravi Nair's Study Suite", 'DR. RAVI NAIR', 'wood', [6.4, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#22c55e' }),
+        makeRoomDoor(floor, 'apt-tony', 'Tony & Pepper Master Suite', 'TONY & PEPPER', 'glass', [-7.0, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#38bdf8' }),
+        makeRoomDoor(floor, 'apt-clint', "Clint Barton's Suite", 'CLINT', 'wood', [0, 0, 3.4], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#8b5cf6' }),
+        makeRoomDoor(floor, 'apt-bruce', "Bruce Banner's Study Suite", 'BRUCE', 'wood', [6.4, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.2], { accent: '#22c55e' }),
       );
       npcs = [
-        makeNpc(floor, 0, 'Marcus Vance', 'Master Suite', 'lounging', [-6.8, 0, 4.9], ['#1e293b'], { isHero: true, heroTag: 'marcus' }),
-        makeNpc(floor, 1, 'Elena Vance', 'Master Suite', 'lounging', [-5.8, 0, 4.9], ['#e2e8f0'], { isHero: true, heroTag: 'elena' }),
-        makeNpc(floor, 2, 'Owen Brooks', 'Rest Suite', 'lounging', [0, 0, 5.0], ['#312e81'], { isHero: true, heroTag: 'owen' }),
-        makeNpc(floor, 3, 'Dr. Ravi Nair', 'Reading', 'research', [6.4, 0, 4.9], ['#3f6212'], { isHero: true, heroTag: 'ravi' }),
+        makeNpc(floor, 0, 'Tony Stark', 'Master Suite', 'lounging', [-6.8, 0, 4.9], ['#1e293b'], { isHero: true, heroTag: 'tony' }),
+        makeNpc(floor, 1, 'Pepper Potts', 'Master Suite', 'lounging', [-5.8, 0, 4.9], ['#e2e8f0'], { isHero: true, heroTag: 'pepper' }),
+        makeNpc(floor, 2, 'Clint Barton', 'Rest Suite', 'lounging', [0, 0, 5.0], ['#312e81'], { isHero: true, heroTag: 'clint' }),
+        makeNpc(floor, 3, 'Bruce Banner', 'Reading', 'research', [6.4, 0, 4.9], ['#3f6212'], { isHero: true, heroTag: 'bruce' }),
       ];
     }
   } else if (floor === 90) {
@@ -869,18 +869,18 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#09090b';
     windowGlowColor = '#fca5a5';
     windowGlowIntensity = 0.85;
-    description = 'Sparring mat, hanging heavy punching bags, free-weight racks, holographic tactical training deck, and glass-cased gear armory.';
+    description = 'Sparring mat, hanging heavy punching bags, free-weight racks, holographic tactical training deck, and glass-cased weapons armory.';
     keywords = ['gym', 'training', 'combat', 'armory', 'boxing', 'sparring', 'weights', 'f90'];
     doors.push(
       makeRoomDoor(floor, 'sparring-ring', 'Sparring & Heavy Bag Gym', 'COMBAT GYM', 'glass', [-6.2, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.0], { accent: '#ef4444' }),
-      makeRoomDoor(floor, 'tactical-armory', 'Glass Gear & Equipment Armory', 'ARMORY', 'blast', [6.0, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.0], { accent: '#f97316', restricted: true }),
+      makeRoomDoor(floor, 'tactical-armory', 'Glass Weapons & Gear Armory', 'ARMORY', 'blast', [6.0, 0, 3.0], 'x', [0, 1.55, 2.8], [0, 1.55, -2.0], { accent: '#f97316', restricted: true }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Cole Mercer', 'Heavy Bag Training', 'sparring', [-6.0, 0, 4.8], ['#1d4ed8'], { isHero: true, heroTag: 'cole' }),
-      makeNpc(floor, 1, 'Sora Chen', 'Sparring Drills', 'sparring', [-4.6, 0, 4.8], ['#0f172a'], { isHero: true, heroTag: 'sora' }),
+      makeNpc(floor, 0, 'Steve Rogers', 'Heavy Bag Training', 'sparring', [-6.0, 0, 4.8], ['#1d4ed8'], { isHero: true, heroTag: 'steve' }),
+      makeNpc(floor, 1, 'Natasha Romanoff', 'Sparring Drills', 'sparring', [-4.6, 0, 4.8], ['#0f172a'], { isHero: true, heroTag: 'natasha' }),
     ];
   } else if (floor === 91) {
-    title = 'Bio-Chemistry & Exotic Materials Lab';
+    title = "Bruce Banner's Bio & Alien Tech Lab";
     department = 'Upper Science Division';
     zone = 'avengers';
     archetype = 'banner_lab';
@@ -891,17 +891,17 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#86efac';
     windowGlowIntensity = 1.0;
     linkedFloors = [92];
-    description = 'Spectrometers, glowing bio-containment cylinders, holographic DNA & exotic alloy displays, and clean workstations.';
-    keywords = ['bio lab', 'exotic materials', 'dna', 'science', 'ravi', 'f91'];
+    description = 'Spectrometers, glowing bio-containment cylinders, holographic DNA & Chitauri tech displays, and clean workstations.';
+    keywords = ['banner', 'bruce', 'bio lab', 'alien tech', 'chitauri', 'dna', 'science', 'f91'];
     doors.push(
-      makeRoomDoor(floor, 'exotic-lab', 'Bio & Exotic Materials Lab', 'BIO LAB', 'glass', [0, 0, 3.2], 'x', [0, 1.55, 2.8], [0, 1.55, -2.1], { accent: '#22c55e', restricted: true }),
+      makeRoomDoor(floor, 'alien-lab', 'Chitauri & Bio-Tech Lab', 'BANNER LAB', 'glass', [0, 0, 3.2], 'x', [0, 1.55, 2.8], [0, 1.55, -2.1], { accent: '#22c55e', restricted: true }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Dr. Ravi Nair', 'Chief Biochemist', 'research', [-2.5, 0, 4.6], ['#3f6212'], { isHero: true, heroTag: 'ravi' }),
-      makeNpc(floor, 1, 'Marcus Vance', 'Tech Review', 'observing', [2.5, 0, 4.6], ['#1e293b'], { isHero: true, heroTag: 'marcus' }),
+      makeNpc(floor, 0, 'Bruce Banner', 'Chief Biochemist', 'research', [-2.5, 0, 4.6], ['#3f6212'], { isHero: true, heroTag: 'bruce' }),
+      makeNpc(floor, 1, 'Tony Stark', 'Tech Review', 'observing', [2.5, 0, 4.6], ['#1e293b'], { isHero: true, heroTag: 'tony' }),
     ];
   } else if (floor === 92) {
-    title = 'Medical Bay & Bio-Regeneration Lab';
+    title = 'Medical Bay & Regeneration Cradle Lab';
     department = 'Advanced Bio-Medical';
     zone = 'avengers';
     archetype = 'medical_cradle';
@@ -912,17 +912,17 @@ function buildFloor(floor: FloorNumber): FloorDef {
     windowGlowColor = '#a5f3fc';
     windowGlowIntensity = 1.15;
     linkedFloors = [91];
-    description = 'Glowing Bio-Regeneration Pod, surgical robotics, diagnostic scanners, and recovery beds.';
-    keywords = ['medical', 'regeneration', 'hospital', 'surgery', 'med bay', 'f92'];
+    description = 'Glowing Regeneration Cradle chamber (Vision origin), surgical robotics, diagnostic scanners, and recovery beds.';
+    keywords = ['medical', 'cradle', 'vision', 'hospital', 'surgery', 'med bay', 'f92'];
     doors.push(
-      makeRoomDoor(floor, 'regen-bay', 'Bio-Regeneration Pod Chamber', 'MED BAY', 'glass', [0, 0, 3.0], 'x', [0, 1.55, 2.6], [0, 1.55, -2.0], { accent: '#22d3ee', restricted: true }),
+      makeRoomDoor(floor, 'cradle-bay', 'Regeneration Cradle Chamber', 'CRADLE BAY', 'glass', [0, 0, 3.0], 'x', [0, 1.55, 2.6], [0, 1.55, -2.0], { accent: '#22d3ee', restricted: true }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Dr. Lin Wei', 'Genetics Lead', 'research', [-1.8, 0, 4.3], ['#f8fafc']),
+      makeNpc(floor, 0, 'Dr. Helen Cho', 'Genetics Lead', 'research', [-1.8, 0, 4.3], ['#f8fafc']),
       makeNpc(floor, 1, 'Medical Tech', 'Diagnostics', 'observing', [2.4, 0, 4.3], ['#e0f2fe']),
     ];
   } else if (floor === 93) {
-    title = 'Spire Apex, V.E.R.A. Core & Observatory';
+    title = 'Spire Apex, J.A.R.V.I.S. AI Core & Observatory';
     department = 'Apex Crown • 360° Deck';
     zone = 'apex';
     archetype = 'apex_ai_core';
@@ -932,13 +932,13 @@ function buildFloor(floor: FloorNumber): FloorDef {
     ceilingColor = '#020617';
     windowGlowColor = '#38bdf8';
     windowGlowIntensity = 1.7;
-    description = 'Central golden-orange & cyan holographic V.E.R.A. neural sphere, tower radar consoles, and breathtaking 360° skyline apex observation deck.';
-    keywords = ['apex', 'vera', 'ai core', 'observatory', 'top floor', 'roof', 'spire', 'f93', '360'];
+    description = 'Central golden-orange & cyan holographic J.A.R.V.I.S. neural sphere, tower defense radar consoles, and breathtaking 360° Manhattan apex observation deck.';
+    keywords = ['apex', 'jarvis', 'ai core', 'observatory', 'top floor', 'roof', 'spire', 'f93', '360'];
     doors.push(
-      makeRoomDoor(floor, 'vera-core', 'V.E.R.A. Core & Observatory Deck', 'CORE DECK', 'sliding_glass', [0, 0, 2.8], 'x', [0, 1.65, 2.4], [0, 1.65, -2.1], { accent: '#f59e0b', width: 2.2 }),
+      makeRoomDoor(floor, 'jarvis-core', 'J.A.R.V.I.S. Neural Core & Deck', 'AI CORE', 'sliding_glass', [0, 0, 2.8], 'x', [0, 1.65, 2.4], [0, 1.65, -2.1], { accent: '#f59e0b', width: 2.2 }),
     );
     npcs = [
-      makeNpc(floor, 0, 'Marcus Vance', 'System Check', 'observing', [2.0, 0, 4.1], ['#1e293b'], { isHero: true, heroTag: 'marcus' }),
+      makeNpc(floor, 0, 'Tony Stark', 'System Check', 'observing', [2.0, 0, 4.1], ['#1e293b'], { isHero: true, heroTag: 'tony' }),
     ];
   }
 

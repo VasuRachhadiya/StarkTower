@@ -1,4 +1,4 @@
-# Before You Publish — Velta Tower Compliance Checklist
+# Before You Publish — Stark Tower Compliance Checklist
 
 This checklist reflects the **actual auto-discovered codebase** as of `policyVersion: 1.0.0`.
 > **Legal Review Note:** These templates are engineering baselines, not legal advice. Have qualified counsel review before commercial launch.
@@ -36,8 +36,7 @@ Update these fields in **`src/compliance/compliance.config.ts`** (or via `.env` 
 - [ ] Currently `/grievance` saves a masked ticket receipt in `localStorage` (`velta_tower_grievance_tickets_v1`) with zero server transmission. Before public commercial launch, connect the form to an encrypted backend endpoint or ticket desk and sign DPAs with your email/ticketing vendor.
 
 ## 4. Intellectual Property / Brand Check (Pre-Launch)
-- [ ] All third-party copyrighted names, character names, vehicle brands, and logos have been replaced with original fictional IP (`Velta Tower`, `Velta Dynamics`, `Horizon H`, `V.E.R.A.`, `Pulse Reactor`, `VTOL Interceptor`, `Exo-Suit Bay`).
-- [ ] Note: Consider renaming the local folder / GitHub repository slug from `StarkTower` to `velta-tower-3d` (optional) so public repository URLs also reflect the original brand name.
+- [ ] Personal / non-commercial project uses Stark Tower / Avengers theming for private exploration. If you ever decide to distribute or monetize publicly, replace third-party trademarks and copyrighted character names with original IP first.
 - [ ] Confirm any future `.glb` assets dropped into `/public/models/` are generated from `/blender_scripts/` or carry commercial licenses.
 - [ ] External Google Fonts and remote HDRI presets were removed; zero third-party network requests fire on initial load.
 

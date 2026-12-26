@@ -37,8 +37,8 @@ function resolvePublicBaseUrl(): string {
 }
 
 export const COMPLIANCE_CONFIG = {
-  appName: 'Velta Tower',
-  packageName: 'velta-tower-3d',
+  appName: 'Stark Tower',
+  packageName: 'stark-tower',
   platform: 'Web (Static Client-Side React + Three.js SPA)',
   legalEntityName: (import.meta.env.VITE_LEGAL_ENTITY_NAME as string | undefined) || 'TODO_LEGAL_NAME',
   registeredLocation:
@@ -58,7 +58,7 @@ export const COMPLIANCE_CONFIG = {
     hasBackendOrDatabase: false,
     hasAnalyticsOrAds: false,
     hasPaymentsOrSubscriptions: false,
-    hasAiFeatures: false, // V.E.R.A. displays static scripted HUD alerts only — zero LLM API calls
+    hasAiFeatures: false, // J.A.R.V.I.S. displays static scripted HUD alerts only — zero LLM API calls
     isAndroidOrPlayStore: false,
   } satisfies ComplianceFeatures,
 

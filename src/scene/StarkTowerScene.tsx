@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer, Stars } from '@react-three/drei';
 import { Bloom, EffectComposer, ToneMapping } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
+import * as THREE from 'three';
 import { useTowerStore } from '../store/useTowerStore';
 import { ActiveFloorStreamer } from './ActiveFloorStreamer';
 import { CameraRig } from './CameraRig';
@@ -13,43 +14,43 @@ import { TransitCore } from './TransitCore';
 
 const LIGHTING_PRESETS = {
   day: {
-    bg: '#89bce0',
-    fog: '#a7cde8',
-    hemiSky: '#d8eeff',
+    bg: '#86bde3',
+    fog: '#b2d4ec',
+    hemiSky: '#e8f4ff',
     hemiGround: '#475569',
-    hemiIntensity: 1.0,
-    sunColor: '#fff7e6',
-    sunPos: [220, 340, 260] as [number, number, number],
-    sunIntensity: 2.2,
-    ambient: 0.45,
+    hemiIntensity: 1.05,
+    sunColor: '#fff9ed',
+    sunPos: [220, 360, 260] as [number, number, number],
+    sunIntensity: 2.35,
+    ambient: 0.48,
     envTop: '#e0f2fe',
     envAccent: '#fef3c7',
     envGround: '#334155',
   },
   sunset: {
-    bg: '#1c1830',
-    fog: '#4c2c42',
+    bg: '#242038',
+    fog: '#5e3c52',
     hemiSky: '#fdba74',
     hemiGround: '#1e1b4b',
-    hemiIntensity: 0.85,
-    sunColor: '#ff9b54',
-    sunPos: [-260, 145, 190] as [number, number, number],
-    sunIntensity: 2.4,
-    ambient: 0.35,
+    hemiIntensity: 0.9,
+    sunColor: '#ffa866',
+    sunPos: [-260, 185, 220] as [number, number, number],
+    sunIntensity: 2.5,
+    ambient: 0.38,
     envTop: '#fdba74',
     envAccent: '#38bdf8',
     envGround: '#1e1b4b',
   },
   night: {
-    bg: '#020814',
-    fog: '#051021',
+    bg: '#040c1a',
+    fog: '#071426',
     hemiSky: '#38bdf8',
     hemiGround: '#020617',
-    hemiIntensity: 0.52,
-    sunColor: '#93c5fd',
+    hemiIntensity: 0.62,
+    sunColor: '#a5d4ff',
     sunPos: [180, 280, 240] as [number, number, number],
-    sunIntensity: 0.85,
-    ambient: 0.28,
+    sunIntensity: 1.0,
+    ambient: 0.34,
     envTop: '#0ea5e9',
     envAccent: '#38bdf8',
     envGround: '#020617',
@@ -64,17 +65,22 @@ export const StarkTowerScene: React.FC = () => {
   return (
     <Canvas
       shadows
-      dpr={[1, 1.75]}
-      camera={{ position: [148, 225, 290], fov: 46, near: 0.25, far: 2200 }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      dpr={[1, 2]}
+      camera={{ position: [148, 225, 310], fov: 44, near: 0.4, far: 2400 }}
+      gl={{
+        antialias: true,
+        powerPreference: 'high-performance',
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.04,
+      }}
       className="w-full h-full"
-      aria-label="Interactive 3D architectural model of Velta Tower, a 93-floor skyscraper with Midtown skyline"
+      aria-label="Interactive 3D architectural model of Stark Tower, a 93-floor skyscraper in Midtown Manhattan"
       role="img"
     >
       <color attach="background" args={[lockdown ? '#1a0505' : lp.bg]} />
-      <fog attach="fog" args={[lockdown ? '#260808' : lp.fog, 280, 980]} />
+      {/* Distant crisp fog so Stark Tower and Grand Central base remain razor sharp */}
+      <fog attach="fog" args={[lockdown ? '#260808' : lp.fog, 540, 1650]} />
 
-      {/* Dynamic Atmosphere Lighting */}
       <ambientLight intensity={lp.ambient} />
       <hemisphereLight args={[lp.hemiSky, lp.hemiGround, lp.hemiIntensity]} />
       <directionalLight
@@ -82,48 +88,39 @@ export const StarkTowerScene: React.FC = () => {
         intensity={lp.sunIntensity}
         color={lp.sunColor}
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-far={900}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.04}
+        shadow-camera-far={950}
         shadow-camera-left={-180}
         shadow-camera-right={180}
-        shadow-camera-top={380}
+        shadow-camera-top={390}
         shadow-camera-bottom={-40}
       />
-      <directionalLight position={[-180, 200, -180]} intensity={0.6} color="#38bdf8" />
+      <directionalLight position={[-180, 210, -180]} intensity={0.72} color="#7dd3fc" />
 
-      {/* Local procedural IBL Environment — ZERO external CDN network requests (GDPR-clean & offline-ready!) */}
-      <Environment resolution={128} frames={1} environmentIntensity={timeOfDay === 'night' ? 0.42 : 0.68}>
+      {/* Local procedural IBL reflections — zero external CDN requests */}
+      <Environment resolution={128} frames={1} environmentIntensity={timeOfDay === 'night' ? 0.48 : 0.72}>
         <Lightformer form="ring" intensity={1.8} position={[0, 12, 0]} rotation={[Math.PI / 2, 0, 0]} scale={22} color={lp.envTop} />
-        <Lightformer form="rect" intensity={2.2} position={[-14, 6, 8]} rotation={[0, Math.PI / 3, 0]} scale={[14, 8, 1]} color={lp.envAccent} />
-        <Lightformer form="rect" intensity={0.9} position={[14, 4, -8]} rotation={[0, -Math.PI / 3, 0]} scale={[14, 8, 1]} color="#7dd3fc" />
-        <Lightformer form="rect" intensity={0.5} position={[0, -10, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[30, 30, 1]} color={lp.envGround} />
+        <Lightformer form="rect" intensity={2.4} position={[-14, 6, 8]} rotation={[0, Math.PI / 3, 0]} scale={[14, 8, 1]} color={lp.envAccent} />
+        <Lightformer form="rect" intensity={1.0} position={[14, 4, -8]} rotation={[0, -Math.PI / 3, 0]} scale={[14, 8, 1]} color="#7dd3fc" />
+        <Lightformer form="rect" intensity={0.55} position={[0, -10, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[30, 30, 1]} color={lp.envGround} />
       </Environment>
 
       {timeOfDay !== 'day' && (
-        <Stars radius={680} depth={80} count={2400} factor={3.2} saturation={0.4} fade speed={0.4} />
+        <Stars radius={780} depth={80} count={2400} factor={3.2} saturation={0.4} fade speed={0.35} />
       )}
 
-      {/* Full 360° City Skyline Backdrop */}
       <ManhattanSkyline timeOfDay={timeOfDay} />
-
-      {/* Original 93-Story Velta Tower Exterior Shell + VELTA / Horizon Signage */}
       <ExteriorShell timeOfDay={timeOfDay} />
-
-      {/* Floor 80 Cantilevered Landing Pad, Gantry Walkway & VTOL Interceptor */}
       <LandingPadAndQuinjet night={timeOfDay === 'night'} />
-
-      {/* Central Vertical Transit Core (5 Lift Banks + 3 Concrete Stairwells) */}
       <TransitCore />
-
-      {/* Dynamic Floor Streamer (activeFloor +/- 1 + linked duplexes, real doors & living NPCs) */}
       <ActiveFloorStreamer />
-
-      {/* Unified Orbit / Zoom / Pan / Walk-Through Camera Controls */}
       <CameraRig />
 
-      {/* Subtle Bloom for Pulse Reactor, Signage, Holograms & City Lights */}
+      {/* High-threshold subtle bloom: only Arc Reactor, STARK letters, & beacons glow — base stays razor sharp! */}
       <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur luminanceThreshold={1.08} intensity={0.42} />
+        <Bloom mipmapBlur luminanceThreshold={1.38} intensity={0.28} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </Canvas>
