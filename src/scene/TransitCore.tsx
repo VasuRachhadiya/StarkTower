@@ -163,15 +163,15 @@ export const TransitCore: React.FC = () => {
 
           if (Math.abs(diff) > 0.06) {
             if (live.doorOpen > 0.02) {
-              live.doorOpen = Math.max(0, live.doorOpen - dt * 4.2);
+              live.doorOpen = Math.max(0, live.doorOpen - dt * 2.2);
             } else {
-              const speed = Math.min(bank.speedMetersPerSec, Math.max(8, Math.abs(diff) * 3.8));
+              const speed = Math.min(bank.speedMetersPerSec, Math.max(2.2, Math.abs(diff) * 1.4));
               live.y += Math.sign(diff) * Math.min(Math.abs(diff), speed * dt);
             }
             live.arrivedFlag = false;
           } else {
             live.y = targetY;
-            live.doorOpen = Math.min(1, live.doorOpen + dt * 3.6);
+            live.doorOpen = Math.min(1, live.doorOpen + dt * 2.0);
             if (!live.arrivedFlag) {
               live.arrivedFlag = true;
               const destFloor = storeCar.targetFloor;
