@@ -142,10 +142,21 @@ export const ExecutiveInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
     <group>
       {/* Sleek internal open glass & steel staircase connecting F76–F78 */}
       <group position={[-0.6, 0, 8.4]}>
-        {Array.from({ length: 8 }, (_, i) => (
-          <mesh key={i} position={[i * 0.42 - 1.5, i * 0.42 + 0.18, 0]}>
-            <boxGeometry args={[0.9, 0.12, 1.55]} />
-            <meshStandardMaterial color="#cbd5e1" metalness={0.8} roughness={0.22} />
+        <mesh position={[0.1, 1.75, 0]} rotation={[0, 0, 0.78]}>
+          <boxGeometry args={[5.0, 0.16, 0.24]} />
+          <meshStandardMaterial color="#1e293b" metalness={0.88} roughness={0.25} />
+        </mesh>
+        {Array.from({ length: 10 }, (_, i) => (
+          <mesh key={i} position={[i * 0.36 - 1.6, i * 0.35 + 0.16, 0]}>
+            <boxGeometry args={[0.85, 0.1, 1.55]} />
+            <meshStandardMaterial color="#cbd5e1" metalness={0.78} roughness={0.22} />
+          </mesh>
+        ))}
+        {/* Sleek glass balustrades */}
+        {[-0.78, 0.78].map((gz) => (
+          <mesh key={gz} position={[0.1, 2.25, gz]} rotation={[0, 0, 0.78]}>
+            <boxGeometry args={[4.8, 0.95, 0.05]} />
+            <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.28} roughness={0.08} />
           </mesh>
         ))}
       </group>

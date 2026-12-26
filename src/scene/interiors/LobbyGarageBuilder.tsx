@@ -17,8 +17,8 @@ export const LobbyGarageInterior: React.FC = () => {
 
   return (
     <group>
-      {/* Polished marble lobby floor (sits cleanly above F01 slab finish) */}
-      <mesh position={[0, 0.22, 9]} rotation={[-Math.PI / 2, 0, 0]}>
+      {/* Polished marble lobby floor (cleanly 0.03m above F01 floor finish) */}
+      <mesh position={[0, 0.07, 9]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[52, 24]} />
         <meshStandardMaterial map={marbleTex} roughness={0.18} metalness={0.15} />
       </mesh>
@@ -82,7 +82,7 @@ export const LobbyGarageInterior: React.FC = () => {
       ))}
 
       {/* Rear Hidden Private Avengers Garage (concealed behind biometric blast door at z=-6.2) */}
-      <mesh position={[0, 0.22, -13.5]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0.07, -13.5]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[48, 15]} />
         <meshStandardMaterial color="#1e242e" roughness={0.55} metalness={0.28} />
       </mesh>

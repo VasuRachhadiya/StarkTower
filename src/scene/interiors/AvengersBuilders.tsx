@@ -60,10 +60,20 @@ export const AvengersInterior: React.FC<{ floor: FloorDef }> = ({ floor }) => {
           </group>
           {/* Open Floating Glass & Steel Split-Level Staircase up to F81 */}
           <group position={[-1.0, 0, 7.0]}>
-            {Array.from({ length: 9 }, (_, i) => (
-              <mesh key={i} position={[i * 0.42 - 1.6, i * 0.38 + 0.16, 0]}>
-                <boxGeometry args={[0.92, 0.1, 1.6]} />
-                <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.62} roughness={0.08} metalness={0.5} />
+            <mesh position={[0.1, 1.75, 0]} rotation={[0, 0, 0.76]}>
+              <boxGeometry args={[5.1, 0.16, 0.24]} />
+              <meshStandardMaterial color="#0f172a" metalness={0.9} roughness={0.22} />
+            </mesh>
+            {Array.from({ length: 10 }, (_, i) => (
+              <mesh key={i} position={[i * 0.36 - 1.6, i * 0.35 + 0.16, 0]}>
+                <boxGeometry args={[0.9, 0.09, 1.62]} />
+                <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.68} roughness={0.08} metalness={0.5} />
+              </mesh>
+            ))}
+            {[-0.82, 0.82].map((gz) => (
+              <mesh key={gz} position={[0.1, 2.25, gz]} rotation={[0, 0, 0.76]}>
+                <boxGeometry args={[4.9, 0.92, 0.05]} />
+                <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.28} roughness={0.08} />
               </mesh>
             ))}
           </group>

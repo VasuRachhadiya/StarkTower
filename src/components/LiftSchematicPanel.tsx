@@ -16,6 +16,7 @@ export const LiftSchematicPanel: React.FC = () => {
   const ridingLift = useTowerStore((s) => s.ridingLift);
   const setLiftPanelOpen = useTowerStore((s) => s.setLiftPanelOpen);
   const commandLift = useTowerStore((s) => s.commandLift);
+  const stopRiding = useTowerStore((s) => s.stopRiding);
   const toggleCoulsonOverride = useTowerStore((s) => s.toggleCoulsonOverride);
   const triggerCapacityEasterEgg = useTowerStore((s) => s.triggerCapacityEasterEgg);
 
@@ -79,7 +80,13 @@ export const LiftSchematicPanel: React.FC = () => {
             <button
               key={bankId}
               type="button"
-              onClick={() => setSelectedBank(bankId)}
+              onClick={() => {
+                setSelectedBank(bankId);
+                if (bankId === 'public' && targetInput > 55) setTargetInput(30);
+                else if (bankId === 'restricted' && (targetInput < 55 || targetInput > 78)) setTargetInput(65);
+                else if (bankId === 'express' && targetInput > 1 && targetInput < 79) setTargetInput(80);
+                else if (bankId === 'security' && targetInput < 50) setTargetInput(93);
+              }}
               className={`relative w-9 h-full rounded cursor-pointer transition ${
                 selected ? 'bg-cyan-500/15 ring-1 ring-cyan-400/60' : 'hover:bg-slate-800/40'
               }`}
@@ -196,9 +203,18 @@ export const LiftSchematicPanel: React.FC = () => {
       </div>
 
       {ridingLift && (
-        <div className="rounded-lg bg-cyan-500/20 border border-cyan-300/60 p-2 text-[10px] text-cyan-100 flex items-center gap-2">
-          <ArrowUpDown className="w-4 h-4 animate-bounce text-cyan-300" />
-          Riding {LIFT_BANKS[ridingLift.bankId].shortLabel} → {formatFloorCode(ridingLift.targetFloor)}
+        <div className="rounded-lg bg-cyan-500/20 border border-cyan-300/60 p-2 text-[10px] text-cyan-100 flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5">
+            <ArrowUpDown className="w-3.5 h-3.5 animate-bounce text-cyan-300" />
+            Riding {LIFT_BANKS[ridingLift.bankId].shortLabel} → {formatFloorCode(ridingLift.targetFloor)}
+          </span>
+          <button
+            type="button"
+            onClick={stopRiding}
+            className="px-1.5 py-0.5 rounded bg-slate-900/80 hover:bg-slate-800 text-cyan-200 cursor-pointer"
+          >
+            Exit
+          </button>
         </div>
       )}
 

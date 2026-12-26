@@ -390,7 +390,7 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
       return false;
     }
 
-    // Hard-cap Public Lifts at Floor 55 with V.E.R.A. clearance notice
+    // Hard-cap Public Lifts at Floor 55 with J.A.R.V.I.S. clearance notice
     if (bankId === 'public' && targetFloor > 55) {
       if (state.audioEnabled) playSound('denied');
       get().pushAlert(
@@ -411,7 +411,7 @@ export const useTowerStore = create<TowerStore>((set, get) => ({
       return false;
     }
 
-    if (!bank.allowedFloors.includes(targetFloor)) {
+    if (!bank.allowedFloors.includes(targetFloor) && !(bankId === 'express' && state.coulsonOverride)) {
       if (state.audioEnabled) playSound('denied');
       get().pushAlert(
         `${bank.shortLabel} RANGE LIMIT`,

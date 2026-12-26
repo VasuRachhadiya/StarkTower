@@ -18,6 +18,7 @@ export const CameraRig: React.FC = () => {
   const cameraMode = useTowerStore((s) => s.cameraMode);
   const panMode = useTowerStore((s) => s.panMode);
   const activeFloor = useTowerStore((s) => s.activeFloor);
+  const ridingLift = useTowerStore((s) => s.ridingLift);
 
   const desiredPos = useRef(new THREE.Vector3(...cameraRequest.position));
   const desiredTarget = useRef(new THREE.Vector3(...cameraRequest.target));
@@ -57,7 +58,7 @@ export const CameraRig: React.FC = () => {
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;
-    if (!controls) return;
+    if (!controls || ridingLift) return;
     const dt = Math.min(delta, 0.08);
 
     if (transitioning.current) {
@@ -103,10 +104,23 @@ export const CameraRig: React.FC = () => {
   // Match OneSoftwareOffice exact feel: prevent flipping underground unless inspecting basement B3–B1
   const maxPolar = activeFloor < 1 ? Math.PI * 0.88 : Math.PI * 0.488;
 
+  // Update OrbitControls target gently after finishing a lift ride so orbit resumes right outside the cabin!
+  const prevRidingRef = useRef(ridingLift);
+  useEffect(() => {
+    if (prevRidingRef.current && !ridingLift && controlsRef.current) {
+      const fwd = new THREE.Vector3();
+      camera.getWorldDirection(fwd);
+      controlsRef.current.target.copy(camera.position).addScaledVector(fwd, 8);
+      controlsRef.current.update();
+    }
+    prevRidingRef.current = ridingLift;
+  }, [ridingLift, camera]);
+
   return (
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      enabled={!ridingLift}
       enableDamping
       dampingFactor={0.08}
       enablePan
