@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #020617;
+    font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Orbitron', 'Rajdhani', system-ui, sans-serif;
+}
+
+.jarvis-glass {
+  background: linear-gradient(135deg, rgba(2, 16, 36, 0.82), rgba(4, 24, 48, 0.68));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 0 24px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(186, 230, 253, 0.16);
+}
+
+.jarvis-glow-text {
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+/* Custom sleek cyan scrollbars */
+.jarvis-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.jarvis-scroll::-webkit-scrollbar-track {
+  background: rgba(2, 12, 27, 0.5);
+}
+.jarvis-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+}
+.jarvis-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.72);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.jarvis-scanline {
+  animation: scanline 8s linear infinite;
+}
